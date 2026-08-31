@@ -1,0 +1,1995 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>TOPIK II Vocabulary Quiz</title>
+<style>
+:root{
+  --paper:#F7F3EC;
+  --paper-raised:#FFFFFF;
+  --ink:#22242B;
+  --ink-soft:#5B5E68;
+  --line:#E4DECF;
+  --jade:#1F6F5C;
+  --jade-deep:#144A3E;
+  --jade-soft:#DCEEE8;
+  --dancheong:#C1443A;
+  --dancheong-soft:#F6DEDB;
+  --gold:#C9973B;
+  --gold-soft:#F3E7CC;
+  --correct:#1F6F5C;
+  --correct-bg:#DCEEE8;
+  --wrong:#C1443A;
+  --wrong-bg:#F6DEDB;
+  --shadow: 0 2px 10px rgba(34,36,43,0.06);
+  --radius: 14px;
+  --font-display: "Songti SC","Noto Serif KR", Georgia, "Nanum Myeongjo", serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Pretendard, Roboto, sans-serif;
+}
+[data-theme="dark"]{
+  --paper:#14161C;
+  --paper-raised:#1D2028;
+  --ink:#EDEBE3;
+  --ink-soft:#9A9DA8;
+  --line:#2C2F3A;
+  --jade:#4FBFA0;
+  --jade-deep:#7FDAC0;
+  --jade-soft:#173832;
+  --dancheong:#E17A6F;
+  --dancheong-soft:#3A2222;
+  --gold:#E0B75C;
+  --gold-soft:#3A3120;
+  --correct:#4FBFA0;
+  --correct-bg:#173832;
+  --wrong:#E17A6F;
+  --wrong-bg:#3A2222;
+  --shadow: 0 2px 14px rgba(0,0,0,0.35);
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--font-body);
+  min-height:100vh;
+  transition:background .25s ease,color .25s ease;
+  -webkit-font-smoothing:antialiased;
+}
+.app-shell{
+  max-width:880px;
+  margin:0 auto;
+  padding:0 16px 100px;
+}
+.app-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:18px 4px 10px;
+  position:sticky;
+  top:0;
+  background:var(--paper);
+  z-index:40;
+}
+.app-title{
+  font-family:var(--font-display);
+  font-size:20px;
+  font-weight:700;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  letter-spacing:.2px;
+}
+.app-title .flag{font-size:20px;}
+.header-actions{display:flex;gap:8px;}
+.icon-btn{
+  border:1px solid var(--line);
+  background:var(--paper-raised);
+  color:var(--ink);
+  border-radius:10px;
+  width:38px;height:38px;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;
+  font-size:17px;
+  transition: transform .12s ease, background .15s ease;
+}
+.icon-btn:hover{background:var(--jade-soft);}
+.icon-btn:active{transform:scale(0.93);}
+.nav-tabs{
+  display:flex;
+  gap:6px;
+  margin:6px 0 18px;
+  background:var(--paper-raised);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:4px;
+}
+.nav-tab{
+  flex:1;
+  text-align:center;
+  padding:9px 4px;
+  border-radius:9px;
+  font-size:13.5px;
+  font-weight:600;
+  color:var(--ink-soft);
+  cursor:pointer;
+  user-select:none;
+  transition:background .15s ease, color .15s ease;
+}
+.nav-tab.active{
+  background:var(--jade);
+  color:#fff;
+}
+.screen{display:none;}
+.screen.active{display:block; animation:fadein .18s ease;}
+@keyframes fadein{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:translateY(0);}}
+
+/* HOME */
+.hero{
+  background:linear-gradient(135deg,var(--jade-deep),var(--jade));
+  color:#fff;
+  border-radius:18px;
+  padding:26px 22px;
+  margin-bottom:18px;
+  position:relative;
+  overflow:hidden;
+  box-shadow:var(--shadow);
+}
+.hero::after{
+  content:"어";
+  position:absolute;
+  right:-6px;
+  bottom:-38px;
+  font-family:var(--font-display);
+  font-size:170px;
+  opacity:.10;
+  line-height:1;
+}
+.hero h1{
+  font-family:var(--font-display);
+  font-size:26px;
+  margin:0 0 4px;
+  font-weight:700;
+}
+.hero p.sub{margin:0 0 16px;opacity:.85;font-size:14px;}
+.hero-stats{display:flex;gap:22px;flex-wrap:wrap;}
+.hero-stat b{display:block;font-size:20px;font-family:var(--font-display);}
+.hero-stat span{font-size:12px;opacity:.8;}
+
+.stats-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+  margin-bottom:20px;
+}
+@media (max-width:520px){.stats-grid{grid-template-columns:repeat(2,1fr);}}
+.stat-card{
+  background:var(--paper-raised);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:12px 14px;
+}
+.stat-card b{display:block;font-size:19px;font-family:var(--font-display);}
+.stat-card span{font-size:11.5px;color:var(--ink-soft);}
+
+.section-title{
+  font-family:var(--font-display);
+  font-size:16px;
+  font-weight:700;
+  margin:22px 0 10px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.section-title small{
+  font-family:var(--font-body);
+  font-weight:500;
+  font-size:12px;
+  color:var(--ink-soft);
+  cursor:pointer;
+}
+
+.daily-goal-card{
+  background:var(--paper-raised);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:14px 16px;
+  margin-bottom:6px;
+}
+.daily-goal-top{display:flex;justify-content:space-between;align-items:center;font-size:13px;margin-bottom:8px;}
+.daily-goal-top select{
+  font-size:12px;
+  border-radius:8px;
+  border:1px solid var(--line);
+  background:var(--paper);
+  color:var(--ink);
+  padding:3px 6px;
+}
+.progress-track{
+  height:9px;
+  background:var(--line);
+  border-radius:6px;
+  overflow:hidden;
+}
+.progress-fill{
+  height:100%;
+  background:var(--gold);
+  border-radius:6px;
+  transition:width .3s ease;
+}
+
+.level-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(150px,1fr));
+  gap:10px;
+}
+.level-card{
+  background:var(--paper-raised);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:12px 14px;
+  cursor:pointer;
+  transition:transform .12s ease, box-shadow .12s ease;
+  position:relative;
+}
+.level-card:hover{transform:translateY(-2px);box-shadow:var(--shadow);}
+.level-card b{font-family:var(--font-display);font-size:15px;}
+.level-card .range{font-size:11.5px;color:var(--ink-soft);display:block;margin:2px 0 8px;}
+.level-badge{
+  font-size:11px;
+  font-weight:700;
+  padding:2px 8px;
+  border-radius:20px;
+  display:inline-block;
+}
+.badge-notstarted{background:var(--line);color:var(--ink-soft);}
+.badge-progress{background:var(--gold-soft);color:var(--gold);}
+.badge-complete{background:var(--correct-bg);color:var(--correct);}
+
+/* MODE MODAL */
+.modal-overlay{
+  position:fixed;inset:0;
+  background:rgba(0,0,0,.45);
+  display:none;
+  align-items:center;justify-content:center;
+  z-index:100;
+  padding:20px;
+}
+.modal-overlay.active{display:flex;}
+.modal-box{
+  background:var(--paper-raised);
+  border-radius:16px;
+  padding:22px;
+  max-width:380px;
+  width:100%;
+  box-shadow:var(--shadow);
+}
+.modal-box h3{
+  font-family:var(--font-display);
+  margin:0 0 4px;
+  font-size:18px;
+}
+.modal-box p{font-size:13px;color:var(--ink-soft);margin:0 0 16px;}
+.mode-option{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:13px 14px;
+  border:1.5px solid var(--line);
+  border-radius:12px;
+  margin-bottom:9px;
+  cursor:pointer;
+  font-weight:600;
+  font-size:14px;
+  transition:border-color .12s ease, background .12s ease;
+}
+.mode-option:hover{border-color:var(--jade);background:var(--jade-soft);}
+.mode-option .em{font-size:19px;}
+.modal-actions{display:flex;gap:8px;margin-top:14px;}
+.btn{
+  border:none;
+  border-radius:10px;
+  padding:11px 16px;
+  font-weight:700;
+  font-size:14px;
+  cursor:pointer;
+  transition:transform .1s ease, opacity .15s ease;
+  font-family:var(--font-body);
+}
+.btn:active{transform:scale(0.97);}
+.btn-primary{background:var(--jade);color:#fff;flex:1;}
+.btn-secondary{background:var(--line);color:var(--ink);flex:1;}
+.btn-danger{background:var(--dancheong);color:#fff;}
+.btn-block{width:100%;}
+.btn:disabled{opacity:.45;cursor:not-allowed;}
+
+/* QUIZ */
+.quiz-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:6px;
+}
+.quiz-top .lvl-label{font-weight:700;font-size:14px;color:var(--jade);}
+.quiz-top .q-count{font-size:13px;color:var(--ink-soft);}
+.quiz-progress-track{
+  height:7px;background:var(--line);border-radius:5px;overflow:hidden;margin-bottom:22px;
+}
+.quiz-progress-fill{height:100%;background:var(--jade);border-radius:5px;transition:width .25s ease;}
+
+.mode-chip{
+  display:inline-block;
+  font-size:11px;
+  font-weight:700;
+  background:var(--gold-soft);
+  color:var(--gold);
+  padding:3px 10px;
+  border-radius:20px;
+  margin-bottom:14px;
+}
+.retry-chip{background:var(--wrong-bg);color:var(--wrong);}
+
+.prompt-card{
+  background:var(--paper-raised);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:38px 24px;
+  text-align:center;
+  margin-bottom:20px;
+  box-shadow:var(--shadow);
+  position:relative;
+}
+.fav-toggle{
+  position:absolute;
+  top:14px;right:16px;
+  font-size:20px;
+  cursor:pointer;
+  background:none;
+  border:none;
+  color:var(--line);
+  transition:color .15s ease, transform .12s ease;
+}
+.fav-toggle.active{color:var(--gold);}
+.fav-toggle:active{transform:scale(1.2);}
+.prompt-word{
+  font-family:var(--font-display);
+  font-size:44px;
+  font-weight:700;
+  line-height:1.25;
+  word-break:keep-all;
+}
+.prompt-word.eng{font-size:26px;font-family:var(--font-body);}
+
+.options-list{display:flex;flex-direction:column;gap:10px;margin-bottom:18px;}
+.option-btn{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  text-align:left;
+  background:var(--paper-raised);
+  border:1.5px solid var(--line);
+  border-radius:12px;
+  padding:14px 16px;
+  font-size:15px;
+  cursor:pointer;
+  color:var(--ink);
+  font-family:var(--font-body);
+  transition:border-color .12s ease, background .12s ease, transform .08s ease;
+}
+.option-btn .opt-letter{
+  width:26px;height:26px;flex:0 0 26px;
+  border-radius:50%;
+  background:var(--line);
+  color:var(--ink-soft);
+  display:flex;align-items:center;justify-content:center;
+  font-size:12.5px;font-weight:700;
+}
+.option-btn:hover:not(:disabled){border-color:var(--jade);}
+.option-btn:active:not(:disabled){transform:scale(0.99);}
+.option-btn:disabled{cursor:default;}
+.option-btn.correct{background:var(--correct-bg);border-color:var(--correct);color:var(--correct);}
+.option-btn.correct .opt-letter{background:var(--correct);color:#fff;}
+.option-btn.incorrect{background:var(--wrong-bg);border-color:var(--wrong);color:var(--wrong);}
+.option-btn.incorrect .opt-letter{background:var(--wrong);color:#fff;}
+.option-btn.dim{opacity:.5;}
+
+.feedback-card{
+  border-radius:16px;
+  padding:20px;
+  margin-bottom:16px;
+  animation:fadein .2s ease;
+}
+.feedback-card.correct{background:var(--correct-bg);}
+.feedback-card.incorrect{background:var(--wrong-bg);}
+.feedback-head{
+  display:flex;align-items:center;gap:8px;
+  font-weight:700;font-size:16px;margin-bottom:10px;
+}
+.feedback-card.correct .feedback-head{color:var(--correct);}
+.feedback-card.incorrect .feedback-head{color:var(--wrong);}
+.feedback-row{font-size:13.5px;margin-bottom:6px;color:var(--ink);}
+.feedback-row b{font-weight:700;}
+.explain-box{
+  background:var(--paper-raised);
+  border-radius:12px;
+  padding:14px 16px;
+  margin-top:12px;
+  font-size:13.5px;
+  line-height:1.55;
+}
+.explain-box .k{font-family:var(--font-display);font-size:17px;font-weight:700;margin-bottom:6px;display:block;}
+.example-box{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);}
+.example-box .kr{font-family:var(--font-display);font-size:15px;margin-bottom:3px;}
+.example-box .en{font-size:13px;color:var(--ink-soft);}
+
+/* Fixed bottom next-button bar (mobile-friendly, thumb reach) */
+.next-btn-bar{
+  position:fixed;
+  left:0;right:0;bottom:0;
+  z-index:60;
+  padding:12px 16px calc(12px + env(safe-area-inset-bottom));
+  background:linear-gradient(to top, var(--paper) 55%, transparent);
+  display:none;
+}
+.next-btn-bar.visible{display:block;}
+.next-btn-bar .btn{
+  max-width:848px;
+  margin:0 auto;
+  display:block;
+  width:100%;
+  padding:16px;
+  font-size:16px;
+  border-radius:14px;
+  box-shadow:0 4px 18px rgba(0,0,0,.18);
+}
+.quiz-bottom-spacer{height:76px;}
+
+/* RESULTS */
+.result-hero{
+  text-align:center;
+  padding:30px 20px;
+  background:var(--paper-raised);
+  border-radius:18px;
+  border:1px solid var(--line);
+  margin-bottom:16px;
+}
+.result-hero .emoji{font-size:44px;display:block;margin-bottom:6px;}
+.result-hero h2{font-family:var(--font-display);margin:0 0 4px;font-size:22px;}
+.score-row{display:flex;gap:10px;margin:18px 0;}
+.score-box{
+  flex:1;background:var(--paper);border-radius:12px;padding:14px 8px;border:1px solid var(--line);
+}
+.score-box b{font-family:var(--font-display);font-size:22px;display:block;}
+.score-box span{font-size:11px;color:var(--ink-soft);}
+.learned-list{
+  background:var(--paper-raised);border:1px solid var(--line);border-radius:14px;padding:8px 6px;margin-bottom:16px;
+}
+.learned-row{
+  display:flex;justify-content:space-between;padding:9px 12px;font-size:13.5px;border-bottom:1px solid var(--line);
+}
+.learned-row:last-child{border-bottom:none;}
+.learned-row .k{font-family:var(--font-display);font-weight:600;}
+.result-actions{display:flex;gap:8px;flex-wrap:wrap;}
+.result-actions .btn{flex:1;min-width:110px;}
+
+/* DICTIONARY */
+.search-bar{
+  display:flex;align-items:center;gap:8px;
+  background:var(--paper-raised);border:1px solid var(--line);border-radius:12px;
+  padding:10px 14px;margin-bottom:14px;
+}
+.search-bar input{
+  border:none;outline:none;background:transparent;color:var(--ink);font-size:14px;width:100%;font-family:var(--font-body);
+}
+.filter-chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;}
+.filter-chip{
+  font-size:12.5px;font-weight:600;padding:7px 13px;border-radius:20px;border:1px solid var(--line);
+  background:var(--paper-raised);color:var(--ink-soft);cursor:pointer;
+}
+.filter-chip.active{background:var(--jade);border-color:var(--jade);color:#fff;}
+.dict-list{display:flex;flex-direction:column;gap:8px;}
+.dict-row{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  background:var(--paper-raised);border:1px solid var(--line);border-radius:12px;padding:12px 14px;
+}
+.dict-row .kr{font-family:var(--font-display);font-weight:700;font-size:16px;min-width:80px;}
+.dict-row .en{font-size:13px;color:var(--ink-soft);flex:1;}
+.dict-row .badges{display:flex;gap:6px;align-items:center;font-size:14px;}
+.diff-dot{width:9px;height:9px;border-radius:50%;display:inline-block;}
+.diff-green{background:var(--correct);}
+.diff-yellow{background:var(--gold);}
+.diff-red{background:var(--dancheong);}
+.diff-gray{background:var(--line);}
+.star-btn{background:none;border:none;font-size:16px;cursor:pointer;color:var(--line);}
+.star-btn.active{color:var(--gold);}
+.empty-note{text-align:center;color:var(--ink-soft);font-size:13px;padding:30px 10px;}
+
+/* SETTINGS */
+.settings-group{
+  background:var(--paper-raised);border:1px solid var(--line);border-radius:14px;padding:6px 0;margin-bottom:16px;
+}
+.settings-row{
+  display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--line);
+}
+.settings-row:last-child{border-bottom:none;}
+.settings-row .label{font-size:14px;font-weight:600;}
+.settings-row .desc{font-size:11.5px;color:var(--ink-soft);margin-top:2px;}
+.seg-control{display:flex;background:var(--paper);border-radius:9px;border:1px solid var(--line);overflow:hidden;}
+.seg-btn{padding:7px 12px;font-size:12.5px;font-weight:600;cursor:pointer;color:var(--ink-soft);}
+.seg-btn.active{background:var(--jade);color:#fff;}
+.settings-row select{
+  border-radius:8px;border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:6px 10px;font-size:13px;
+}
+
+.warning-box{
+  background:var(--wrong-bg);color:var(--wrong);border-radius:12px;padding:14px;font-size:13px;margin-bottom:16px;line-height:1.6;
+}
+.dev-warning{
+  background:var(--wrong-bg);border:1px solid var(--wrong);color:var(--wrong);border-radius:12px;padding:14px;font-size:13px;margin-bottom:16px;
+}
+.hint{font-size:11.5px;color:var(--ink-soft);margin-top:-4px;margin-bottom:14px;}
+.kbd{
+  display:inline-block;background:var(--paper);border:1px solid var(--line);border-radius:5px;
+  padding:1px 6px;font-size:11px;font-weight:700;margin:0 1px;
+}
+</style>
+</head>
+<body>
+<div class="app-shell">
+
+  <div class="app-header">
+    <div class="app-title"><span class="flag">🇰🇷</span> TOPIK II Vocabulary</div>
+    <div class="header-actions">
+      <button class="icon-btn" id="btn-theme-toggle" title="Toggle theme">🌙</button>
+      <button class="icon-btn" id="btn-settings-shortcut" title="Settings">⚙️</button>
+    </div>
+  </div>
+
+  <div class="nav-tabs">
+    <div class="nav-tab active" data-nav="home">Home</div>
+    <div class="nav-tab" data-nav="dictionary">Dictionary</div>
+    <div class="nav-tab" data-nav="settings">Settings</div>
+  </div>
+
+  <!-- ============ HOME SCREEN ============ -->
+  <div class="screen active" id="screen-home">
+    <div class="hero">
+      <h1>500 Vocabulary · 50 Levels</h1>
+      <p class="sub">10 questions per level · master every word before moving on</p>
+      <div class="hero-stats">
+        <div class="hero-stat"><b id="hero-mastered">0/500</b><span>Words mastered</span></div>
+        <div class="hero-stat"><b id="hero-levels">0/50</b><span>Levels completed</span></div>
+        <div class="hero-stat"><b id="hero-accuracy">0%</b><span>1st-attempt accuracy</span></div>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card"><b id="stat-answered">0</b><span>Questions answered</span></div>
+      <div class="stat-card"><b id="stat-streak">0 🔥</b><span>Current streak</span></div>
+      <div class="stat-card"><b id="stat-best-streak">0 🏆</b><span>Best streak</span></div>
+    </div>
+
+    <div class="daily-goal-card">
+      <div class="daily-goal-top">
+        <span>Today's goal — <b id="daily-goal-count">0 / 10</b></span>
+        <select id="daily-goal-select">
+          <option value="10">10 words</option>
+          <option value="20">20 words</option>
+          <option value="30">30 words</option>
+        </select>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="daily-goal-fill" style="width:0%"></div></div>
+    </div>
+
+    <div class="section-title">⭐ Favorites <small id="fav-count-link">view dictionary →</small></div>
+    <div id="home-favorites-preview" class="dict-list"></div>
+
+    <div class="section-title">📚 Words to Review <small id="review-count-link">view all →</small></div>
+    <div id="home-review-preview" class="dict-list"></div>
+
+    <div class="section-title">Levels</div>
+    <div class="level-grid" id="level-grid"></div>
+  </div>
+
+  <!-- ============ QUIZ SCREEN ============ -->
+  <div class="screen" id="screen-quiz">
+    <div class="quiz-top">
+      <span class="lvl-label" id="quiz-level-label">LEVEL 1</span>
+      <span class="q-count" id="quiz-q-count">Question 1 / 10</span>
+    </div>
+    <div class="quiz-progress-track"><div class="quiz-progress-fill" id="quiz-progress-fill" style="width:0%"></div></div>
+    <div id="quiz-mode-chip"></div>
+
+    <div class="prompt-card">
+      <button class="fav-toggle" id="quiz-fav-btn">☆</button>
+      <div class="prompt-word" id="quiz-prompt-word">단어</div>
+    </div>
+
+    <div class="options-list" id="quiz-options"></div>
+    <div id="quiz-feedback-area"></div>
+    <div class="quiz-bottom-spacer"></div>
+  </div>
+
+  <div class="next-btn-bar" id="next-btn-bar">
+    <button class="btn btn-primary" id="quiz-next-btn">Next Question →</button>
+  </div>
+
+  <!-- ============ RESULT SCREEN ============ -->
+  <div class="screen" id="screen-result">
+    <div class="result-hero">
+      <span class="emoji" id="result-emoji">🎉</span>
+      <h2 id="result-title">Level Complete!</h2>
+      <div class="score-row">
+        <div class="score-box"><b id="result-first-round">0/10</b><span>First Round</span></div>
+        <div class="score-box"><b id="result-mastery">10/10</b><span>Final Mastery</span></div>
+        <div class="score-box"><b id="result-retried">0</b><span>Words Retried</span></div>
+      </div>
+    </div>
+    <div class="section-title">Vocabulary Learned</div>
+    <div class="learned-list" id="result-learned-list"></div>
+    <div class="result-actions">
+      <button class="btn btn-secondary" id="result-replay-btn">🔄 Replay Level</button>
+      <button class="btn btn-primary" id="result-next-btn">➡️ Next Level</button>
+      <button class="btn btn-secondary" id="result-home-btn">🏠 Home</button>
+    </div>
+  </div>
+
+  <!-- ============ DICTIONARY SCREEN ============ -->
+  <div class="screen" id="screen-dictionary">
+    <div class="section-title">500-Word Dictionary</div>
+    <div class="search-bar">
+      <span>🔍</span>
+      <input type="text" id="dict-search" placeholder="Search vocabulary (Korean or English)...">
+    </div>
+    <div class="filter-chips" id="dict-filters">
+      <div class="filter-chip active" data-filter="all">All</div>
+      <div class="filter-chip" data-filter="mastered">Mastered</div>
+      <div class="filter-chip" data-filter="notmastered">Not mastered</div>
+      <div class="filter-chip" data-filter="favorites">⭐ Favorites</div>
+      <div class="filter-chip" data-filter="difficult">🔴 Difficult</div>
+    </div>
+    <div class="dict-list" id="dict-list"></div>
+  </div>
+
+  <!-- ============ SETTINGS SCREEN ============ -->
+  <div class="screen" id="screen-settings">
+    <div class="section-title">Settings</div>
+    <div class="settings-group">
+      <div class="settings-row">
+        <div>
+          <div class="label">Appearance</div>
+          <div class="desc">Light or dark theme</div>
+        </div>
+        <div class="seg-control">
+          <div class="seg-btn" data-theme-opt="light">☀️ Light</div>
+          <div class="seg-btn" data-theme-opt="dark">🌙 Dark</div>
+        </div>
+      </div>
+      <div class="settings-row">
+        <div>
+          <div class="label">Daily goal</div>
+          <div class="desc">Words to study per day</div>
+        </div>
+        <select id="settings-daily-goal">
+          <option value="10">10 words</option>
+          <option value="20">20 words</option>
+          <option value="30">30 words</option>
+        </select>
+      </div>
+      <div class="settings-row">
+        <div>
+          <div class="label">Keyboard shortcuts</div>
+          <div class="desc"><span class="kbd">1</span><span class="kbd">2</span><span class="kbd">3</span><span class="kbd">4</span> answer &nbsp; <span class="kbd">Enter</span> next &nbsp; <span class="kbd">H</span> home</div>
+        </div>
+      </div>
+    </div>
+    <div class="settings-group">
+      <div class="settings-row">
+        <div>
+          <div class="label" style="color:var(--dancheong);">Reset all progress</div>
+          <div class="desc">Deletes levels, scores, mastery, favorites, streak, review history</div>
+        </div>
+        <button class="btn btn-danger" id="btn-open-reset">Reset</button>
+      </div>
+    </div>
+    <div id="settings-validation-area"></div>
+  </div>
+
+</div>
+
+<!-- MODE SELECTION MODAL -->
+<div class="modal-overlay" id="modal-mode">
+  <div class="modal-box">
+    <h3 id="modal-mode-title">Level 1</h3>
+    <p>Choose a study mode for this level</p>
+    <div class="mode-option" data-mode="kr-en"><span class="em">🇰🇷</span> Korean → English</div>
+    <div class="mode-option" data-mode="en-kr"><span class="em">🇺🇸</span> English → Korean</div>
+    <div class="mode-option" data-mode="mixed"><span class="em">🔀</span> Mixed</div>
+    <button class="btn btn-secondary btn-block" id="modal-mode-cancel">Cancel</button>
+  </div>
+</div>
+
+<!-- RESET CONFIRM MODAL -->
+<div class="modal-overlay" id="modal-reset">
+  <div class="modal-box">
+    <h3>⚠️ Reset All Progress?</h3>
+    <p>This will delete:<br>- Level progress<br>- Scores<br>- Mastery<br>- Favorites<br>- Streak<br>- Review history</p>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" id="modal-reset-cancel">Cancel</button>
+      <button class="btn btn-danger" id="modal-reset-confirm">Reset</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// =====================================================
+// VOCABULARY DATA
+// PASTE YOUR 500 KOREAN VOCABULARY QUESTIONS HERE
+// (Format: { korean, options: [4 strings], correct: 0-3 })
+// The 500 words below are already filled in and validated.
+// =====================================================
+const vocabulary = [
+{korean:"가계부",options:["household account book","family","management","calculation"],correct:0},
+{korean:"가구점",options:["furniture store","guest room","lecture hall","public place"],correct:0},
+{korean:"가까이",options:["separately","near","everywhere","finally"],correct:1},
+{korean:"가꾸다",options:["to distinguish","to indicate","to cultivate","to prepare"],correct:2},
+{korean:"가난",options:["poverty","possibility","difficulty","hardship"],correct:0},
+{korean:"가늘다",options:["to be strong","to be thin","to be slim and long","to be regular"],correct:1},
+{korean:"가능",options:["possibility, potentiality","possibility","potentiality","possibility to be possible"],correct:1},
+{korean:"가능성",options:["potentiality","possibility","potential","opportunity"],correct:1},
+{korean:"가능하다",options:["to be possible","to be strong","to be valuable","to be regular"],correct:0},
+{korean:"가득",options:["full","enough","various","entire"],correct:0},
+{korean:"가라앉다",options:["to sink","to roll","to crawl","to fall"],correct:0},
+{korean:"가렵다",options:["to be painful","to be itchy","to be annoying","to be bothersome"],correct:1},
+{korean:"가루비누",options:["powder soap","healthy food","soup bowl","rubber shoes"],correct:0},
+{korean:"가리다",options:["to indicate","to distinguish","to recommend","to recognize"],correct:1},
+{korean:"가리키다",options:["to indicate","to distinguish","to point out","to reveal"],correct:2},
+{korean:"가만히",options:["separately","motionlessly","quietly","steadily"],correct:1},
+{korean:"가뭄",options:["drought","rain precipitation","rainfall","climate"],correct:0},
+{korean:"가사",options:["housework","family","community life","daily necessities"],correct:0},
+{korean:"가상",options:["being objective","virtual","being personal","digital"],correct:1},
+{korean:"가스",options:["gas","energy","smoke","flame"],correct:0},
+{korean:"가습기",options:["humidifier","heater","machine","batteries"],correct:0},
+{korean:"가입",options:["entry","opening","registration","participation"],correct:2},
+{korean:"가전제품",options:["home appliances","household account book","furniture store","teaching materials"],correct:0},
+{korean:"가정",options:["family","household account book","community life","society"],correct:0},
+{korean:"가족적",options:["being family-oriented","being personal","being social","being open"],correct:0},
+{korean:"가축",options:["livestock","crops","farmer","agriculture"],correct:0},
+{korean:"가치",options:["value","possibility","standard","criteria"],correct:0},
+{korean:"각각",options:["each one","separately, each","various","everyone"],correct:1},
+{korean:"각자",options:["separately","each one","various","here and there"],correct:1},
+{korean:"각종",options:["common","various","separately","each one"],correct:1},
+{korean:"간격",options:["interval","distance","section","range"],correct:0},
+{korean:"간절히",options:["eagerly","carefully","thoroughly","finally"],correct:0},
+{korean:"간접적",options:["being objective","being indirect","being personal","being open"],correct:1},
+{korean:"간판",options:["signboard","bulletin board","label","notice"],correct:0},
+{korean:"간호",options:["nursing","management","education","consultation"],correct:0},
+{korean:"갈다",options:["to change","to cut","to replace","to return"],correct:0},
+{korean:"갈등",options:["conflict","competition","difficulty","distinction"],correct:0},
+{korean:"갈수록",options:["finally","more and more","day by day","increasingly"],correct:3},
+{korean:"갈아입다",options:["to change clothes","to take off clothes","to wear clothes","to prepare"],correct:0},
+{korean:"감각",options:["sense","emotion","feeling","admiration"],correct:0},
+{korean:"감기다",options:["to be twined","to be tangled","to tie","to be cut"],correct:0},
+{korean:"감독",options:["director","manager","teacher","executive"],correct:0},
+{korean:"감동적",options:["moving (emotionally)","impressive","emotional","wonderful"],correct:0},
+{korean:"감상",options:["appreciation","admiration","emotion","impression"],correct:0},
+{korean:"감소",options:["reduction","development","increase","improvement"],correct:0},
+{korean:"감정",options:["emotion","sense","admiration","appreciation"],correct:0},
+{korean:"감탄",options:["admiration","appreciation","emotion","thankfulness"],correct:0},
+{korean:"강물",options:["riverside","river water","stream","water drop"],correct:1},
+{korean:"강변",options:["river water","riverside","roadside","public place"],correct:1},
+{korean:"강사",options:["educator","teacher","director","professor"],correct:1},
+{korean:"강수량",options:["rainfall","rain precipitation","climate","drought"],correct:0},
+{korean:"강연",options:["lecture","lecture hall","teacher","presentation"],correct:0},
+{korean:"강우량",options:["rain precipitation","rainfall","precipitation amount","climate"],correct:1},
+{korean:"강의",options:["lecture","lecture hall","teaching materials","class subject"],correct:0},
+{korean:"강의실",options:["performance hall","lecture","lecture hall","classroom"],correct:2},
+{korean:"강조",options:["emphasis","importance","appreciation","explanation"],correct:0},
+{korean:"강하다",options:["to be strong","to be hard","to be thick","to be powerful"],correct:0},
+{korean:"갖추다",options:["to prepare","to provide","to organize","to arrange"],correct:1},
+{korean:"갚다",options:["to return, to reward","to hand over","to repay","to give back"],correct:2},
+{korean:"개강",options:["start of course (lecture)","opening ceremony","lecture","completion ceremony"],correct:0},
+{korean:"개구리",options:["frog","turtle","bear","spider"],correct:0},
+{korean:"개구쟁이",options:["naughty child","young boy","child","model student"],correct:0},
+{korean:"개다",options:["to clear up","to clean","to dry","to disappear"],correct:0},
+{korean:"개막식",options:["completion ceremony","opening ceremony","wedding ceremony","performance"],correct:1},
+{korean:"개발",options:["development","improvement","construction","production"],correct:0},
+{korean:"개방",options:["opening, opening to the public","public place","opening ceremony","being open"],correct:0},
+{korean:"개방적",options:["being indirect","being open","being objective","being personal"],correct:1},
+{korean:"개선",options:["development","improvement","change","construction"],correct:1},
+{korean:"개성",options:["individuality","being characteristic","personality","being personal"],correct:0},
+{korean:"개성적",options:["being personal","being characteristic","individuality","being objective"],correct:1},
+{korean:"개인적",options:["being family-oriented","being personal","being indirect","being open"],correct:1},
+{korean:"개최",options:["hosting (an event)","opening","performance","management"],correct:0},
+{korean:"객관적",options:["being objective","being personal","being indirect","being characteristic"],correct:0},
+{korean:"객실",options:["lecture hall","guest room","performance hall","management room"],correct:1},
+{korean:"갸름하다",options:["to be thin","to be slim and long","to be deep","to be thick"],correct:1},
+{korean:"걔",options:["that person","each one","the person concerned","someone"],correct:0},
+{korean:"거래",options:["transaction","contract","exchange","purchase"],correct:0},
+{korean:"거미",options:["turtle","frog","spider","bear"],correct:2},
+{korean:"거북이",options:["spider","turtle","frog","whale"],correct:1},
+{korean:"거스름돈",options:["money transfer","change","down payment","amount of money"],correct:1},
+{korean:"거절",options:["rejection","refusal","request","decision"],correct:1},
+{korean:"거짓",options:["lies","excuse","joke","rumor"],correct:0},
+{korean:"거치다",options:["to go through","to move on to","to pass by","to experience"],correct:0},
+{korean:"거품",options:["bubble","foam","powder","solid ingredients"],correct:1},
+{korean:"걱정거리",options:["worries","hardship","trouble","difficulty"],correct:0},
+{korean:"건강식",options:["healthy food","healthy diet","nutritional value","daily necessities"],correct:1},
+{korean:"건강식품",options:["healthy diet","healthy food","food expenses","nutritional supplement"],correct:1},
+{korean:"건너",options:["across","nearby","outside","here and there"],correct:0},
+{korean:"건네다",options:["to hand over, to start (a conversation)","to return","to give back","to go through"],correct:0},
+{korean:"건더기",options:["solid ingredients of a soup","soup bowl","powder soap","soup"],correct:0},
+{korean:"건망증",options:["forgetfulness","memory","curiosity","worry"],correct:0},
+{korean:"건설",options:["construction","development","architecture","improvement"],correct:0},
+{korean:"건전지",options:["batteries","battery","machine","gas"],correct:1},
+{korean:"건조",options:["dry","to dry","drought","moisture"],correct:0},
+{korean:"건축",options:["architecture","architect","construction","design"],correct:0},
+{korean:"건축가",options:["architect","director","manager","technician"],correct:0},
+{korean:"걸레",options:["rag","mop","towel","cloth"],correct:0},
+{korean:"걸레질",options:["mopping","cleaning","housework","washing"],correct:0},
+{korean:"걸음",options:["steps","walking","footsteps","distance"],correct:0},
+{korean:"검다",options:["black","dark","dirty","brown"],correct:0},
+{korean:"검사",options:["inspection","observation","examination","management"],correct:0},
+{korean:"검색",options:["calculation","search","inspection","distinction"],correct:1},
+{korean:"검색어",options:["search word","signboard","bulletin board","common point"],correct:0},
+{korean:"겁",options:["pain","fear","worry","difficulty"],correct:1},
+{korean:"겉",options:["appearance","side, outside","upper floors","public place"],correct:1},
+{korean:"겉모습",options:["side, outside","individuality","appearance","natural curly hair"],correct:2},
+{korean:"게다가",options:["as expected","besides, in addition","after all","therefore"],correct:1},
+{korean:"게시판",options:["bulletin board","signboard","notice","lecture hall"],correct:0},
+{korean:"게으르다",options:["to be polite","to be lazy","to be annoying","to be painful"],correct:1},
+{korean:"게임기",options:["machine","batteries","game machine","home appliances"],correct:2},
+{korean:"겨우",options:["finally","barely, finally","more and more","eagerly"],correct:1},
+{korean:"격려",options:["encouragement","admiration","appreciation","support"],correct:0},
+{korean:"겪다",options:["to endure","to experience, to go through","to go through","to hand over"],correct:1},
+{korean:"견디다",options:["to experience","to endure","to be distressed","to be painful"],correct:1},
+{korean:"결과적",options:["being objective","being as a result","being indirect","being characteristic"],correct:1},
+{korean:"결국",options:["barely","after all","as expected","therefore"],correct:1},
+{korean:"결론",options:["conclusion","result","process","decision"],correct:0},
+{korean:"결말",options:["conclusion","end (of a story)","final game/round","absence"],correct:1},
+{korean:"결석",options:["absence","absence from work","absence of payment","final game/round"],correct:0},
+{korean:"결승전",options:["opening ceremony","final game/round","competition","performance hall"],correct:1},
+{korean:"결심",options:["decision","conclusion","determination","contract"],correct:2},
+{korean:"결코",options:["barely","never","finally","for no reason"],correct:1},
+{korean:"결혼기념일",options:["wedding hall","wedding anniversary","opening ceremony","completion ceremony"],correct:1},
+{korean:"결혼식장",options:["guest room","performance hall","wedding hall","lecture hall"],correct:2},
+{korean:"겸손",options:["being polite","humility","persistence","encouragement"],correct:1},
+{korean:"겹치다",options:["to overlap","to go through","to distinguish","to change"],correct:0},
+{korean:"경고",options:["notice","warning","advice","encouragement"],correct:1},
+{korean:"경력",options:["career","management","process","experience"],correct:0},
+{korean:"경비",options:["utility charges","security","economic power","management"],correct:1},
+{korean:"경비원",options:["security","director","security guard","manager"],correct:2},
+{korean:"경영",options:["management","business administration","economic power","construction"],correct:0},
+{korean:"경영자",options:["executive, CEO","director","manager","educator"],correct:2},
+{korean:"경영학",options:["economics","pedagogy","business administration","management"],correct:2},
+{korean:"경우",options:["process","case, circumstance","possibility","situation"],correct:1},
+{korean:"경쟁",options:["competition","competitiveness","common point","distinction"],correct:0},
+{korean:"경쟁력",options:["economic power","competition","competitiveness","potentiality"],correct:2},
+{korean:"경제",options:["economics","economy","economic power","business administration"],correct:1},
+{korean:"경제력",options:["economy","economic power","competitiveness","value"],correct:1},
+{korean:"경제적",options:["being scientific","being economic","being personal","being specific"],correct:1},
+{korean:"경제학",options:["economics","business administration","education","pedagogy"],correct:0},
+{korean:"계산",options:["calculation, accounting","cashier","check, bill","accounting"],correct:0},
+{korean:"계산대",options:["calculation","cashier","bank account","bulletin board"],correct:1},
+{korean:"계산서",options:["contract","check, bill","down payment","calculation, accounting"],correct:1},
+{korean:"계약",options:["contract","written contract","transaction","agreement"],correct:0},
+{korean:"계약금",options:["purchase","down payment","bank account","money transfer"],correct:1},
+{korean:"계약서",options:["contract","check, bill","(written) contract","down payment"],correct:2},
+{korean:"계좌",options:["bank account","cashier","calculation","account book"],correct:0},
+{korean:"계층",options:["hierarchy","classification","structure","composition"],correct:0},
+{korean:"계획성",options:["planning","being planned, as planned","preparation","management"],correct:0},
+{korean:"계획적",options:["planning","being planned, as planned","being economic","being specific"],correct:1},
+{korean:"고개",options:["head, hill","riverside","alley","upper floors"],correct:0},
+{korean:"고객",options:["audience","client, customer","tourist","person concerned"],correct:1},
+{korean:"고구마",options:["sweet potato","healthy food","solid ingredients of a soup","pepper powder"],correct:0},
+{korean:"고궁",options:["traditional Korean palace","public place","performance hall","square, plaza"],correct:0},
+{korean:"고급",options:["high speed","high grade","upper floors","economic power"],correct:1},
+{korean:"고래",options:["bear","frog","whale","turtle"],correct:2},
+{korean:"고마움",options:["thankfulness","admiration","appreciation","encouragement"],correct:0},
+{korean:"고무신",options:["rubber band","rubber shoes","powder soap","natural curly hair"],correct:1},
+{korean:"고무줄",options:["rubber shoes","rope","rubber band","string"],correct:2},
+{korean:"고민",options:["worries","worry, trouble","difficulty","agony, distress"],correct:1},
+{korean:"고백",options:["confession","conclusion","appreciation","announcement"],correct:0},
+{korean:"고생",options:["hardship","difficulty","agony, distress","trouble"],correct:0},
+{korean:"고소하다",options:["to be painful","to be nutty","to be annoying","to be polite"],correct:1},
+{korean:"고속",options:["high speed","speed violation","more and more","high grade"],correct:0},
+{korean:"고속도로",options:["roadside","highway","alley","transportation"],correct:1},
+{korean:"고아원",options:["orphanage","guest room","nursing","community life"],correct:0},
+{korean:"고유하다",options:["being characteristic","unique","being personal","common"],correct:1},
+{korean:"고지서",options:["notice","warning","bulletin board","signboard"],correct:0},
+{korean:"고집",options:["persistence","difficulty","hardship","competition"],correct:0},
+{korean:"고춧가루",options:["powder soap","pepper powder","solid ingredients of a soup","healthy food"],correct:1},
+{korean:"고층",options:["upper floors","high grade","high speed","head, hill"],correct:0},
+{korean:"고통",options:["worry","pain","agony, distress","difficulty"],correct:1},
+{korean:"곤란",options:["difficulty","trouble","pain","hardship"],correct:0},
+{korean:"골고루",options:["evenly","separately, each","here and there, everywhere","various"],correct:0},
+{korean:"골목길",options:["riverside","highway","alley","roadside"],correct:2},
+{korean:"골치가 아프다",options:["to be painful","to be annoying","to be distressed","to be hard"],correct:1},
+{korean:"곰",options:["bear","whale","turtle","frog"],correct:0},
+{korean:"곱슬머리",options:["natural curly hair","slim and long","black","appearance"],correct:0},
+{korean:"곳곳",options:["separately","here and there, everywhere","across","nearby"],correct:1},
+{korean:"공공요금",options:["food expenses","utility charges","economic power","transportation"],correct:1},
+{korean:"공공장소",options:["public place","community life","performance hall","square, plaza"],correct:0},
+{korean:"공동",options:["common","joint","community life","common point"],correct:1},
+{korean:"공동생활",options:["family","community life","household","public place"],correct:1},
+{korean:"공사",options:["construction","architecture","development","management"],correct:0},
+{korean:"공손하다",options:["to be polite","to be humble","to be lazy","to be characteristic"],correct:0},
+{korean:"공연장",options:["lecture hall","performance hall","public place","guest room"],correct:1},
+{korean:"공장",options:["factory","construction","architecture","management room"],correct:0},
+{korean:"공주",options:["princess","tourist","educator","audience"],correct:0},
+{korean:"공통",options:["common","joint","common point","various"],correct:0},
+{korean:"공통점",options:["common","common point","distinction","relation"],correct:1},
+{korean:"공포",options:["fear","worry","pain","difficulty"],correct:0},
+{korean:"공해",options:["drought","pollution","climate","rainfall"],correct:1},
+{korean:"과로",options:["excessive drinking","overwork","overeating","waste (of use)"],correct:1},
+{korean:"과목",options:["teaching materials","(class) subject","course","lecture"],correct:1},
+{korean:"과소비",options:["overeating","excessive drinking","waste (of use)","overwork"],correct:2},
+{korean:"과속",options:["high speed","speed violation","more and more","highway"],correct:1},
+{korean:"과식",options:["overeating","excessive drinking","overwork","waste (of use)"],correct:0},
+{korean:"과연",options:["finally","as expected","after all","therefore"],correct:1},
+{korean:"과외",options:["tutor lesson","teaching materials","education","lecture"],correct:0},
+{korean:"과음",options:["overeating","excessive drinking","overwork","waste (of use)"],correct:1},
+{korean:"과장",options:["manager","director","executive","teacher"],correct:0},
+{korean:"과장하다",options:["to increase","to exaggerate","to display","to reveal"],correct:1},
+{korean:"과정",options:["conclusion","process","stage, step","structure"],correct:1},
+{korean:"과제",options:["task","subject","process","assignment"],correct:0},
+{korean:"과학자",options:["educator","technician","scientists","researcher"],correct:2},
+{korean:"과학적",options:["being specific","being scientific","being objective","being fundamental"],correct:1},
+{korean:"관객",options:["tourist","audience","client, customer","person concerned"],correct:1},
+{korean:"관계없다",options:["to be unrelated","to be relevant","to be related","to be connected"],correct:0},
+{korean:"관계자",options:["audience","the person concerned","client, customer","representative"],correct:1},
+{korean:"관광",options:["tourist attraction","tourism","viewing","overseas resident"],correct:1},
+{korean:"관광객",options:["audience","tourist","client, customer","overseas resident"],correct:1},
+{korean:"관광지",options:["tourism","tourist attraction","public place","suburbs"],correct:1},
+{korean:"관람",options:["observation","viewing","audience","tourism"],correct:1},
+{korean:"관람객",options:["tourist","audience","client, customer","visitor"],correct:1},
+{korean:"관련",options:["relevance","relation","relation, relevance","common point"],correct:1},
+{korean:"관련성",options:["relation","relevance","distinction","connection"],correct:1},
+{korean:"관리",options:["management","management room","control","security"],correct:0},
+{korean:"관리실",options:["lecture hall","management room","management","security room"],correct:1},
+{korean:"관용어",options:["symbol","idiom","common","phrase"],correct:1},
+{korean:"관찰",options:["appreciation","observation","viewing","inspection"],correct:1},
+{korean:"광장",options:["riverside","public place","square, plaza","suburbs"],correct:2},
+{korean:"괜히",options:["by the way","for no reason","as expected","therefore"],correct:1},
+{korean:"괴로움",options:["difficulty","pain","agony, distress","worry, trouble"],correct:2},
+{korean:"괴로워하다",options:["to be painful","to be distressed","to be annoying","to be worried"],correct:1},
+{korean:"괴롭다",options:["to be painful","to be distressed","to be annoying","to be bothersome"],correct:1},
+{korean:"괴롭히다",options:["to be distressed","to harass, to bully","to be annoying","to scold"],correct:1},
+{korean:"굉장하다",options:["to be amazing","to be great, to be wonderful","extremely","to be remarkable"],correct:1},
+{korean:"굉장히",options:["greatly","extremely, to a great extent","very","as expected"],correct:1},
+{korean:"교사",options:["educator","teacher","tutor lesson","technician"],correct:1},
+{korean:"교외",options:["suburbs","overseas resident","countryside","rural"],correct:0},
+{korean:"교육",options:["pedagogy","education","educator","teaching materials"],correct:1},
+{korean:"교육자",options:["teacher","educator","education","technician"],correct:1},
+{korean:"교육학",options:["education","pedagogy","economics","business administration"],correct:1},
+{korean:"교재",options:["(class) subject","teaching materials","lecture","education"],correct:1},
+{korean:"교통수단",options:["transportation","transportation","public transportation","transportation route"],correct:0},
+{korean:"교통편",options:["transportation","transportation","public transportation","route, line"],correct:0},
+{korean:"교포",options:["tourist","overseas resident","citizens","southern"],correct:1},
+{korean:"교환",options:["transaction","exchange","purchase","return"],correct:1},
+{korean:"구두쇠",options:["a stingy person","naughty child","guy","worker, laborer"],correct:0},
+{korean:"구르다",options:["to crawl","to roll","to pull","to move on"],correct:1},
+{korean:"구매",options:["purchase","transaction","exchange","down payment"],correct:0},
+{korean:"구멍",options:["hole","gap","side, outside","inside, internal"],correct:0},
+{korean:"구별",options:["classification","distinction","composition","relation"],correct:1},
+{korean:"구분",options:["distinction","classification","composition","structure"],correct:1},
+{korean:"구성",options:["structure","composition","classification","group"],correct:1},
+{korean:"구이",options:["grill","soup","solid ingredients of a soup","pepper powder"],correct:0},
+{korean:"구인",options:["a job offer","career","job","worker, laborer"],correct:0},
+{korean:"구입",options:["transaction","purchase","exchange","rental"],correct:1},
+{korean:"구조",options:["composition","structure","classification","construction"],correct:1},
+{korean:"구조대",options:["security guard","rescue team","worker, laborer","audience"],correct:1},
+{korean:"구체적",options:["being scientific","being specific","being objective","being characteristic"],correct:1},
+{korean:"국가",options:["citizens","nation","community","society"],correct:1},
+{korean:"국그릇",options:["soup","soup bowl","solid ingredients of a soup","bowl"],correct:1},
+{korean:"국내선",options:["international flights","domestic flights","overseas resident","transportation"],correct:1},
+{korean:"국문학",options:["literature","(the country's) literature","traditional Korean music","pedagogy"],correct:1},
+{korean:"국물",options:["soup","soup bowl","solid ingredients of a soup","grill"],correct:0},
+{korean:"국민",options:["nation","citizens","public","community"],correct:1},
+{korean:"국악",options:["(the country's) literature","traditional Korean music","traditional Korean palace","national music"],correct:1},
+{korean:"국외",options:["overseas resident","domestic flights","international flights","foreign country"],correct:3},
+{korean:"국제결혼",options:["wedding anniversary","international marriage","wedding hall","marriage"],correct:1},
+{korean:"국제선",options:["domestic flights","international flights","transportation","overseas resident"],correct:1},
+{korean:"국화",options:["chrysanthemum","flower vase","fallen leaves","leaf"],correct:0},
+{korean:"군대",options:["army","worker, laborer","factory","security"],correct:0},
+{korean:"군데",options:["place","everywhere","section","location"],correct:0},
+{korean:"굵다",options:["to be thin","to be thick","to be deep","to be strong"],correct:1},
+{korean:"궁금증",options:["curiosity","worry","expectation","interest"],correct:0},
+{korean:"궁금하다",options:["to be curious","to be nostalgic","to be worried","to remember"],correct:0},
+{korean:"권하다",options:["to recommend, to offer","to hand over","to prepare","to provide"],correct:0},
+{korean:"귀걸이",options:["earrings","rubber shoes","jewelry","accessories"],correct:0},
+{korean:"귀국",options:["return (to home country)","overseas resident","to go through","to move on"],correct:0},
+{korean:"귀신",options:["ghost","guy","bear","turtle"],correct:0},
+{korean:"귀중하다",options:["to be noble","to be valuable","to be rare","to be fine"],correct:1},
+{korean:"귀찮다",options:["to be painful","to be bothersome, to be tedious","to be lazy","to be annoying"],correct:1},
+{korean:"귀하다",options:["to be valuable","to be noble, to be rare, to be fine","to be precious","to be expensive"],correct:1},
+{korean:"규칙적",options:["being planned","being regular","being fundamental","being specific"],correct:1},
+{korean:"그네",options:["swing","playground","play, game","picnic"],correct:0},
+{korean:"그녀",options:["girlfriend","that person","someone","the person concerned"],correct:1},
+{korean:"그늘",options:["shade","shadow","outside","shade, shelter"],correct:0},
+{korean:"그대로",options:["as it is","that much","just","so, very, that"],correct:0},
+{korean:"그래도",options:["therefore","(but) still","by the way","after all"],correct:1},
+{korean:"그래야",options:["therefore","so that","hence","and then"],correct:1},
+{korean:"그래프",options:["record","graph","structure","symbol"],correct:1},
+{korean:"그러니",options:["hence","therefore","and then","as expected"],correct:1},
+{korean:"그러다가",options:["and then","then","therefore","finally"],correct:0},
+{korean:"그러므로",options:["so that","therefore","hence","by the way"],correct:1},
+{korean:"그러자",options:["and then","therefore","after all","so that"],correct:0},
+{korean:"그러하다",options:["so, as such, like that","as it is","so, very, that","just"],correct:0},
+{korean:"그루",options:["group","(how to count trees), stump","tree","plant"],correct:1},
+{korean:"그룹",options:["group","joint","common","team"],correct:0},
+{korean:"그리",options:["so, very, that","just","as it is","so that"],correct:0},
+{korean:"그리워하다",options:["to be nostalgic","to miss, to be nostalgic","to remember, to recall","to be curious"],correct:1},
+{korean:"그리하여",options:["therefore","then","and then","hence"],correct:0},
+{korean:"그림책",options:["picture book","picture","picture story","travelogue"],correct:0},
+{korean:"그립다",options:["to miss, to be nostalgic","to be nostalgic, to be missed","to remember","to be curious"],correct:0},
+{korean:"그만두다",options:["to quit","to stop","to delay","to give up"],correct:0},
+{korean:"그만큼",options:["that much","as it is","so, very, that","more and more"],correct:0},
+{korean:"그저",options:["just","barely","only then","for no reason"],correct:0},
+{korean:"근데",options:["therefore","by the way","besides, in addition","as expected"],correct:1},
+{korean:"근로자",options:["farmer","worker, laborer","laborer","employee"],correct:1},
+{korean:"근무",options:["work","labor","management","effort"],correct:0},
+{korean:"근육",options:["energy, qi","muscle","strength","labor"],correct:1},
+{korean:"글쎄",options:["oh well","by the way","as expected","therefore"],correct:0},
+{korean:"글쓴이",options:["reader","author","writer","journalist"],correct:1},
+{korean:"글씨",options:["letter","symbol","character","word"],correct:0},
+{korean:"글자",options:["letter","sentence","phrase","symbol"],correct:0},
+{korean:"긁다",options:["to scratch","to peel","to cut","to rub"],correct:0},
+{korean:"금",options:["gold","gold medal","amount of money","value"],correct:0},
+{korean:"금메달",options:["gold","gold medal","silver medal","final game/round"],correct:1},
+{korean:"금액",options:["calculation","amount of money","money transfer","down payment"],correct:1},
+{korean:"금지",options:["rejection","ban","warning","control"],correct:1},
+{korean:"급히",options:["suddenly","finally","immediately","eagerly"],correct:2},
+{korean:"긍정적",options:["being positive, being affirmative","being objective","being scientific","being indirect"],correct:0},
+{korean:"기계",options:["machine","game machine","home appliances","network"],correct:0},
+{korean:"기념",options:["anniversary","commemoration","souvenir","celebration"],correct:1},
+{korean:"기념관",options:["memorial hall","lecture hall","performance hall","public place"],correct:0},
+{korean:"기념일",options:["wedding anniversary","anniversary","commemoration","opening ceremony"],correct:1},
+{korean:"기념품",options:["souvenir","gift","flower vase","traditional Korean music"],correct:0},
+{korean:"기능",options:["function","skill, technique","machine","technology"],correct:0},
+{korean:"기다",options:["to crawl","to walk","to roll","to fly"],correct:0},
+{korean:"기대",options:["expectation","opportunity","curiosity","possibility"],correct:0},
+{korean:"기도",options:["prayer","hope","request","wish"],correct:0},
+{korean:"기둥",options:["pillar","structure","gate","fence"],correct:0},
+{korean:"기록",options:["record","calculation","memory","document"],correct:0},
+{korean:"기본",options:["basic","standard, criteria","fundamental","structure"],correct:0},
+{korean:"기본적",options:["being fundamental, being basic","being regular","being specific","being scientific"],correct:0},
+{korean:"기부",options:["donation","support","charity","encouragement"],correct:0},
+{korean:"기쁨",options:["joy, happiness","emotion","thankfulness","admiration"],correct:0},
+{korean:"기술",options:["skill, technique","function","machine","development"],correct:0},
+{korean:"기술자",options:["technician","educator","entrepreneur","executive, CEO"],correct:0},
+{korean:"기억",options:["memory","curiosity","expectation","record"],correct:0},
+{korean:"기억나다",options:["to remember, to recall","to realize","to be curious","to forget"],correct:0},
+{korean:"기억력",options:["memory","memory ability","curiosity","expectation"],correct:1},
+{korean:"기업",options:["company, corporation","entrepreneur","factory","business administration"],correct:0},
+{korean:"기업인",options:["entrepreneur","company, corporation","executive, CEO","manager"],correct:0},
+{korean:"기운",options:["energy, qi","muscle","effort","strength"],correct:0},
+{korean:"기울이다",options:["to tilt","to lean","to bend","to move"],correct:0},
+{korean:"기준",options:["standard, criteria","basic","classification","distinction"],correct:0},
+{korean:"기차역",options:["train station","train ticket","transportation route","highway"],correct:0},
+{korean:"기차표",options:["train ticket","ticket","train station","transportation"],correct:0},
+{korean:"기초",options:["basic, fundamental","standard, criteria","basic","foundation"],correct:3},
+{korean:"기행문",options:["travelogue, travel essay","picture book","literature","diary"],correct:0},
+{korean:"기호",options:["symbol","letter","signboard","graph"],correct:0},
+{korean:"기혼",options:["married","wedding anniversary","international marriage","family"],correct:0},
+{korean:"기회",options:["opportunity, change","possibility","expectation","chance"],correct:0},
+{korean:"기후",options:["climate","drought","rainfall","rain precipitation"],correct:0},
+{korean:"긴장감",options:["nervousness","fear","worry","emotion"],correct:0},
+{korean:"길가",options:["roadside","street","alley","riverside"],correct:0},
+{korean:"길거리",options:["street","roadside","alley","square, plaza"],correct:0},
+{korean:"길이",options:["depth","lenth","height","distance"],correct:1},
+{korean:"김장",options:["a custom/event to make Kimchi in winter","traditional Korean music","autumn leaves, maple","seasoned vegetables"],correct:0},
+{korean:"깊다",options:["to be deep","to be thick","to be wide","to be high"],correct:0},
+{korean:"깊이",options:["depth","height","length","width"],correct:0},
+{korean:"까다",options:["to peel","to scratch","to cut","to lay"],correct:0},
+{korean:"까다롭다",options:["to have a high standard","to be difficult","to be meticulous","to be complicated"],correct:1},
+{korean:"깔다",options:["to lay","to put in","to place","to cover"],correct:0},
+{korean:"깜빡",options:["forgetfully, with a blink","quietly","suddenly","carelessly"],correct:0},
+{korean:"깨끗이",options:["clearly","thoroughly","properly","quietly"],correct:1},
+{korean:"깨닫다",options:["to realize","to remember","to recognize","to understand"],correct:0},
+{korean:"깨뜨리다",options:["to break","to scratch","to cut","to destroy"],correct:0},
+{korean:"깨소금",options:["sesame salt","sesame leaf","pepper powder","honey"],correct:0},
+{korean:"깨우다",options:["to wake someone up","to wake up","to realize","to remind"],correct:0},
+{korean:"깻잎",options:["sesame leaf","sesame salt","fallen leaves","leaf"],correct:0},
+{korean:"꺼지다",options:["to go out, to be extinguished","to disappear","to turn off","to dry"],correct:0},
+{korean:"껍질",options:["peel, skin","skin","shell","leaf"],correct:0},
+{korean:"꼬리",options:["tail","wing","eyebrow","leaf"],correct:0},
+{korean:"꼬박꼬박",options:["properly (without failure), faithfully","thoroughly, meticulously","steadily","regularly"],correct:0},
+{korean:"꼭대기",options:["summit, top","upper floors","hill","height"],correct:0},
+{korean:"꼴찌",options:["the last place","final game/round","lowest level","last person"],correct:0},
+{korean:"꼼꼼하다",options:["to be meticulous","to be neat","to be regular","to be careful"],correct:0},
+{korean:"꼼꼼히",options:["thoroughly, meticulously","properly","clearly","steadily"],correct:0},
+{korean:"꽃병",options:["flower vase","flower","vase","chrysanthemum"],correct:0},
+{korean:"꽤",options:["quite","very","greatly","extremely"],correct:0},
+{korean:"꾸미다",options:["to decorate","to prepare","to organize","to arrange"],correct:0},
+{korean:"꾸준히",options:["steadily","faithfully","day by day","increasingly"],correct:0},
+{korean:"꾸짖다",options:["to scold","to criticize","to advise","to warn"],correct:0},
+{korean:"꿀",options:["honey","honey bee","syrup","sugar"],correct:0},
+{korean:"꿀벌",options:["honey bee","bee","butterfly","insect"],correct:0},
+{korean:"꿈꾸다",options:["to dream","to imagine","to hope","to expect"],correct:0},
+{korean:"끈",options:["string","rope","rubber band","thread"],correct:0},
+{korean:"끊다",options:["to cut","to be cut","to stop","to break"],correct:0},
+{korean:"끊어지다",options:["to be cut","to cut","to break","to disappear"],correct:0},
+{korean:"끊임없다",options:["to be incessant, to be unceasing","to continue","to be steady","to be endless"],correct:0},
+{korean:"끌다",options:["to pull","to drag","to hand over","to move on"],correct:0},
+{korean:"끝내",options:["finally, eventually","after all","therefore","barely"],correct:0},
+{korean:"끼어들다",options:["to interrupt","to interfere","to participate","to get involved"],correct:0},
+{korean:"나날이",options:["day by day","more and more","steadily","increasingly"],correct:0},
+{korean:"나들이",options:["picnic","outing","travelogue","playground"],correct:1},
+{korean:"나름",options:["depends on","according to","separately","as it is"],correct:0},
+{korean:"나머지",options:["remainder, surplus","amount of money","waste (of use)","extra"],correct:0},
+{korean:"나물",options:["(Korean style) seasoned vegetables","crops","healthy food","solid ingredients of a soup"],correct:0},
+{korean:"나뭇잎",options:["leaf","fallen leaves","sesame leaf","flower"],correct:0},
+{korean:"나서다",options:["to go forward, to get involved","to move on to","to approach","to go through"],correct:0},
+{korean:"나아가다",options:["to move on","to go forward","to approach","to improve"],correct:1},
+{korean:"나아지다",options:["to improve","to get better","to develop","to change"],correct:1},
+{korean:"나타내다",options:["to display, to reveal","to indicate","to show","to distinguish"],correct:2},
+{korean:"낙서",options:["doodle","drawing","picture","handwriting"],correct:0},
+{korean:"낙엽",options:["fallen leaves","leaf","autumn leaves, maple","fallen flowers"],correct:0},
+{korean:"난로",options:["stove, fireplace","heater","heating","fire"],correct:0},
+{korean:"난방",options:["heater","heating","stove, fireplace","excessive air conditioning syndrome"],correct:1},
+{korean:"날개",options:["wings","tail","eyebrow","feathers"],correct:0},
+{korean:"날다",options:["to fly","to fly away","to fly around","to fly up, to soar"],correct:0},
+{korean:"날로",options:["suddenly","day by day","always","steadily"],correct:1},
+{korean:"날리다",options:["to fly away","to blow away","to fly around","to pull"],correct:1},
+{korean:"날씬하다",options:["to be thin","skinny","to be slim and long","to be thick"],correct:1},
+{korean:"날아가다",options:["to fly","to fly away","to fly in","to fly up, to soar"],correct:1},
+{korean:"날아다니다",options:["to fly around","to fly away","to fly in","to fly"],correct:0},
+{korean:"날아오다",options:["to fly up, to soar","to fly in","to fly around","to fly away"],correct:1},
+{korean:"날아오르다",options:["to fly","to fly away","to fly up, to soar","to fly in"],correct:2},
+{korean:"낡다",options:["to be old","to get old","to be unfamiliar","to be solid"],correct:0},
+{korean:"남녀노소",options:["men and women of all ages","gender equality","citizens","elderly and physically handicapped"],correct:0},
+{korean:"남녀평등",options:["male","men and women of all ages","gender equality","women's rights"],correct:2},
+{korean:"남다",options:["to remain, to be left","to stay","to be placed","to leave"],correct:0},
+{korean:"남부",options:["southern","northern","overseas","rural"],correct:0},
+{korean:"남성",options:["men's clothing","male","men","elderly"],correct:1},
+{korean:"남성복",options:["men's clothing","male","underwear","women's clothing"],correct:0},
+{korean:"낫다",options:["to heal","to improve","to get old","to be better"],correct:0},
+{korean:"낭비",options:["waste (of use)","excessive drinking","remainder, surplus","overwork"],correct:0},
+{korean:"낯설다",options:["to be shy","to be unfamiliar","to be lazy","to be curious"],correct:1},
+{korean:"낳다",options:["to give birth","to raise","to remain","to grow"],correct:0},
+{korean:"내내",options:["always","day by day","for a while","mostly"],correct:0},
+{korean:"내려다보다",options:["to look down","to look up","to watch","to observe"],correct:0},
+{korean:"내복",options:["underwear","men's clothing","pajamas","clothes"],correct:0},
+{korean:"내부",options:["outside","inside, internal","inside, external","internal"],correct:1},
+{korean:"내성적",options:["being shy","being personal","being generous","being indirect"],correct:0},
+{korean:"내용물",options:["content (of a container)","inside, internal","solid ingredients of a soup","remainder, surplus"],correct:0},
+{korean:"내쫓다",options:["to kick out","to throw away","to leave","to hand over"],correct:0},
+{korean:"냇가",options:["stream, lake","riverside","roadside","river water"],correct:1},
+{korean:"냉방병",options:["excessive air conditioning syndrome","disease","climate","heating"],correct:0},
+{korean:"너그럽다",options:["to be generous","to be polite","to be noble","to be kind"],correct:0},
+{korean:"너무나",options:["very","too~, very","greatly","extremely"],correct:1},
+{korean:"넉넉하다",options:["to be enough, to be rich","to be generous","to be valuable","to be solid"],correct:0},
+{korean:"널다",options:["to dry, to expose to the air","to dry","to be melt","to clear up"],correct:0},
+{korean:"넓히다",options:["to widen","to increase","to stretch","to expand"],correct:0},
+{korean:"넘기다",options:["to hand over","to move on to","to give back","to pull"],correct:0},
+{korean:"넘어가다",options:["to go through","to move on to","to approach","to go forward"],correct:1},
+{korean:"넘치다",options:["to overflow","to be enough","to be full","to increase"],correct:0},
+{korean:"네모나다",options:["to be squared","to be thick","to be solid","to be flat"],correct:0},
+{korean:"네트워크",options:["network","machine","technology","system"],correct:0},
+{korean:"년대",options:["age","era","year","generation"],correct:1},
+{korean:"노동",options:["labor","work","effort","overwork"],correct:0},
+{korean:"노동자",options:["worker, laborer","labor","farmer","technician"],correct:0},
+{korean:"노력",options:["effort","labor","work","persistence"],correct:0},
+{korean:"노선",options:["route, line","transportation","road","highway"],correct:0},
+{korean:"노약자",options:["elderly and physically handicapped","elderly","elderly person","men and women of all ages"],correct:0},
+{korean:"노인",options:["elderly","elderly and physically handicapped","unmarried and old man","male"],correct:0},
+{korean:"노처녀",options:["an unmarried and old woman","unmarried and old man","elderly woman","girlfriend"],correct:0},
+{korean:"노총각",options:["unmarried and old man","an unmarried and old woman","elderly","male"],correct:0},
+{korean:"노트북",options:["laptop","notebook","computer","network"],correct:0},
+{korean:"녹다",options:["to be melt","to dry","to be old","to disappear"],correct:0},
+{korean:"녹음",options:["voice recording","voice recorder","record","recording machine"],correct:0},
+{korean:"녹음기",options:["voice recording","voice recorder","machine","laptop"],correct:1},
+{korean:"논문",options:["(academic) paper","literature","document","travel essay"],correct:0},
+{korean:"놀랍다",options:["to be amazing, to be remarkable","to be great","greatly","impressive"],correct:0},
+{korean:"놀리다",options:["to make fun of","to tease","to scold","to laugh"],correct:0},
+{korean:"놀이",options:["play, game","playground","picnic","swing"],correct:0},
+{korean:"놀이터",options:["playground","play, game","park","picnic"],correct:0},
+{korean:"놈",options:["guy","naughty child","worker, laborer","person concerned"],correct:0},
+{korean:"농담",options:["joke","lie","excuse","rumor"],correct:0},
+{korean:"농민",options:["farmer","agriculture","crops","worker"],correct:0},
+{korean:"농부",options:["farmer","agriculture","farmer's work","laborer"],correct:0},
+{korean:"농사",options:["agriculture","farmer","crops","rural"],correct:0},
+{korean:"농약",options:["pesticides","agriculture","crops","healthy food"],correct:0},
+{korean:"농작물",options:["crops","agriculture","pesticides","seasoned vegetables"],correct:0},
+{korean:"농촌",options:["rural","countryside","southern","suburbs"],correct:1},
+{korean:"높이",options:["height","summit, top","depth","length"],correct:0},
+{korean:"높이다",options:["to increase","to widen","to increase (the number or volume)","to raise"],correct:3},
+{korean:"높임말",options:["honorifics","polite speech","being polite","language"],correct:0},
+{korean:"놓이다",options:["to be placed","to place","to put in","to lay"],correct:0},
+{korean:"놓치다",options:["to miss, to lose","to lose","to forget","to be left"],correct:0},
+{korean:"눈길",options:["glance, attention","eye-level","eyebrow","wits, sense"],correct:0},
+{korean:"눈높이",options:["eye-level","height","glance, attention","eyebrow"],correct:0},
+{korean:"눈병",options:["eye disease","disease","snowstorm","nervousness"],correct:0},
+{korean:"눈보라",options:["snowstorm","avalanche","snow","climate"],correct:0},
+{korean:"눈사태",options:["snowstorm","avalanche","landslide","fallen leaves"],correct:1},
+{korean:"눈썹",options:["eyebrow","eye-level","glance, attention","eye disease"],correct:0},
+{korean:"눈치",options:["wits, sense","glance, attention","sense","feeling"],correct:0},
+{korean:"눌러쓰다",options:["to wear deeply","to wear","to press","to put on"],correct:0},
+{korean:"느긋하다",options:["to be lazy, to be laid back","to be leisurely","to be generous","to be relaxed"],correct:3},
+{korean:"느끼하다",options:["to be greasy","to be salty","to be spicy","to be nutty"],correct:0},
+{korean:"늘리다",options:["to increase (the number or volume)","to widen","to increase","to stretch, to increase"],correct:0},
+{korean:"늘어나다",options:["to stretch, to increase","to increase","to increase (the number or volume)","to widen"],correct:1},
+{korean:"늘어서다",options:["to line up","to arrange","to be placed","to stand"],correct:0},
+{korean:"늙다",options:["to get old","to be old","to be elderly","to become weak"],correct:0},
+{korean:"늦추다",options:["to delay","to stop","to move on","to postpone"],correct:0},
+{korean:"다가오다",options:["to approach, to come closer","to go forward","to move on to","to visit"],correct:0},
+{korean:"다녀가다",options:["to visit","to return","to go through","to come closer"],correct:0},
+{korean:"다람쥐",options:["squirrel","bear","frog","turtle"],correct:0},
+{korean:"다루다",options:["to deal with","to control","to manage","to handle"],correct:0},
+{korean:"다림질",options:["ironing","washing","cleaning","mopping"],correct:0},
+{korean:"다수",options:["many","various","each one","everyone"],correct:0},
+{korean:"다양하다",options:["to be varied","to be various","to be different","to be common"],correct:1},
+{korean:"다음날",options:["next day","day by day","following day","always"],correct:0},
+{korean:"다정하다",options:["to be compassionate, to be kind","to be generous","to be polite","to be humble"],correct:0},
+{korean:"다투다",options:["to argue, to fight","to compete","to quarrel","to interrupt"],correct:0},
+{korean:"다행",options:["fortune, luck","fortunately","happiness","opportunity"],correct:0},
+{korean:"다행히",options:["fortunately","fortune, luck","finally","luckily"],correct:0},
+{korean:"단계",options:["stage, step","process","level","section"],correct:0},
+{korean:"단골",options:["regular (customer)","customer","client, customer","regular"],correct:0},
+{korean:"단기간",options:["short term","for a while","next day","period"],correct:0},
+{korean:"단단하다",options:["to be solid, to be hard, to be strong","to be strong","to be thick","to be hard"],correct:0}
+];
+
+// =====================================================
+// APPLICATION STATE
+// =====================================================
+const LEVELS_COUNT = Math.ceil(vocabulary.length / 10);
+const STORAGE_KEY = "topikQuizState_v1";
+const SESSION_KEY = "topikQuizSession_v1";
+
+let state = null; // persisted progress
+let session = null; // in-progress quiz session (persisted separately so it can resume)
+
+function defaultState(){
+  return {
+    theme: "light",
+    dailyGoal: { target: 10, date: todayStr(), count: 0 },
+    overall: { totalAnswered: 0, totalCorrectFirstAttempt: 0, currentStreak: 0, bestStreak: 0 },
+    levels: {}, // levelIndex -> {bestFirstRound, bestMastery, completed, timesPlayed}
+    words: {}   // korean -> {favorite, correctFirstTry(null/true/false last attempt), incorrectCount, totalAttempts, totalCorrect, lastMissed, mastered}
+  };
+}
+
+function todayStr(){
+  const d = new Date();
+  return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
+}
+
+// =====================================================
+// LOCAL STORAGE
+// =====================================================
+function loadState(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(!raw) return defaultState();
+    const parsed = JSON.parse(raw);
+    // ensure daily goal resets on new day
+    if(parsed.dailyGoal.date !== todayStr()){
+      parsed.dailyGoal.date = todayStr();
+      parsed.dailyGoal.count = 0;
+    }
+    return Object.assign(defaultState(), parsed, {
+      dailyGoal: Object.assign(defaultState().dailyGoal, parsed.dailyGoal),
+      overall: Object.assign(defaultState().overall, parsed.overall),
+      levels: parsed.levels || {},
+      words: parsed.words || {}
+    });
+  }catch(e){
+    console.error("Failed to load state, using defaults", e);
+    return defaultState();
+  }
+}
+
+function saveState(){
+  try{
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  }catch(e){
+    console.error("Failed to save state", e);
+  }
+}
+
+function loadSession(){
+  try{
+    const raw = localStorage.getItem(SESSION_KEY);
+    if(!raw) return null;
+    return JSON.parse(raw);
+  }catch(e){ return null; }
+}
+function saveSession(){
+  try{
+    if(session) localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+    else localStorage.removeItem(SESSION_KEY);
+  }catch(e){ console.error("Failed to save session", e); }
+}
+function clearSession(){
+  session = null;
+  localStorage.removeItem(SESSION_KEY);
+}
+
+function getWordStat(korean){
+  if(!state.words[korean]){
+    state.words[korean] = { favorite:false, incorrectCount:0, totalAttempts:0, totalCorrect:0, lastMissed:null, mastered:false, firstAttemptOutcome:null };
+  }
+  return state.words[korean];
+}
+
+function getLevelStat(levelIndex){
+  if(!state.levels[levelIndex]){
+    state.levels[levelIndex] = { bestFirstRound:0, bestMastery:0, completed:false, timesPlayed:0 };
+  }
+  return state.levels[levelIndex];
+}
+
+// =====================================================
+// DATA VALIDATION
+// =====================================================
+function validateVocabulary(){
+  const errors = [];
+  const seenKorean = {};
+  vocabulary.forEach((item, idx) => {
+    const n = idx + 1;
+    if(!item.korean || typeof item.korean !== "string"){
+      errors.push(`Item #${n} is missing a Korean word.`);
+    }
+    if(!Array.isArray(item.options)){
+      errors.push(`Item #${n} has no options array.`);
+    } else if(item.options.length !== 4){
+      errors.push(`Item #${n} has only ${item.options.length} answer choice(s), expected 4.`);
+    } else if(item.options.some(o => !o || typeof o !== "string")){
+      errors.push(`Item #${n} has a missing or empty option.`);
+    }
+    if(typeof item.correct !== "number" || item.correct < 0 || item.correct > 3){
+      errors.push(`Item #${n} has an invalid correct-answer index.`);
+    }
+    if(item.korean){
+      if(seenKorean[item.korean]) errors.push(`Duplicate Korean vocabulary: "${item.korean}" (items #${seenKorean[item.korean]} and #${n}).`);
+      else seenKorean[item.korean] = n;
+    }
+  });
+  if(vocabulary.length !== 500){
+    errors.push(`Expected 500 words for the complete dataset, found ${vocabulary.length}. (This is fine while testing with a partial set.)`);
+  }
+  return errors;
+}
+
+function renderValidationWarnings(){
+  const errors = validateVocabulary();
+  const area = document.getElementById("settings-validation-area");
+  if(errors.length === 0){ area.innerHTML = ""; return; }
+  area.innerHTML = `<div class="dev-warning"><b>⚠️ Vocabulary Error${errors.length>1?"s":""}</b><ul style="margin:8px 0 0;padding-left:18px;">${errors.slice(0,15).map(e=>`<li>${escapeHtml(e)}</li>`).join("")}</ul>${errors.length>15?`<div style="margin-top:6px;">...and ${errors.length-15} more.</div>`:""}</div>`;
+}
+
+function escapeHtml(str){
+  const d = document.createElement("div");
+  d.textContent = str;
+  return d.innerHTML;
+}
+
+// =====================================================
+// LEVEL CALCULATION
+// =====================================================
+function getLevelWords(levelIndex){ // 1-based
+  const start = (levelIndex - 1) * 10;
+  return vocabulary.slice(start, start + 10).map((w, i) => Object.assign({ _idx: start + i }, w));
+}
+
+// =====================================================
+// EXPLANATIONS & EXAMPLE SENTENCES (auto-generated helper text)
+// =====================================================
+function buildExplanation(word){
+  const meaning = word.options[word.correct];
+  return `To help remember <b>${escapeHtml(word.korean)}</b>, think of it in the context of its core meaning: <b>${escapeHtml(meaning)}</b>. Compare it against the other options shown to notice the shades of difference between related words.`;
+}
+function buildExampleSentence(word){
+  const meaning = word.options[word.correct];
+  return { kr: `${word.korean}. (${word.korean}을/를 활용한 예문을 직접 만들어 연습해 보세요.)`, en: `Try building your own example sentence using "${word.korean}" (${meaning}) to reinforce the meaning.` };
+}
+
+// =====================================================
+// HOME SCREEN
+// =====================================================
+function renderHome(){
+  const totalWords = vocabulary.length;
+  const masteredCount = Object.values(state.words).filter(w => w.mastered).length;
+  const levelsCompleted = Object.values(state.levels).filter(l => l.completed).length;
+  const acc = state.overall.totalAnswered > 0 ? Math.round(state.overall.totalCorrectFirstAttempt / state.overall.totalAnswered * 100) : 0;
+
+  document.getElementById("hero-mastered").textContent = `${masteredCount}/${totalWords}`;
+  document.getElementById("hero-levels").textContent = `${levelsCompleted}/${LEVELS_COUNT}`;
+  document.getElementById("hero-accuracy").textContent = `${acc}%`;
+  document.getElementById("stat-answered").textContent = state.overall.totalAnswered;
+  document.getElementById("stat-streak").textContent = `${state.overall.currentStreak} 🔥`;
+  document.getElementById("stat-best-streak").textContent = `${state.overall.bestStreak} 🏆`;
+
+  document.getElementById("daily-goal-select").value = String(state.dailyGoal.target);
+  document.getElementById("daily-goal-count").textContent = `${state.dailyGoal.count} / ${state.dailyGoal.target}`;
+  const pct = Math.min(100, Math.round(state.dailyGoal.count / state.dailyGoal.target * 100));
+  document.getElementById("daily-goal-fill").style.width = pct + "%";
+
+  // Favorites preview (up to 3)
+  const favs = Object.entries(state.words).filter(([k,v]) => v.favorite).map(([k]) => k).slice(0,3);
+  const favArea = document.getElementById("home-favorites-preview");
+  if(favs.length === 0){
+    favArea.innerHTML = `<div class="empty-note">No favorites yet — tap ☆ on a word during quizzes to save it here.</div>`;
+  } else {
+    favArea.innerHTML = favs.map(k => dictRowHtml(findWord(k))).join("");
+  }
+
+  // Review preview (difficult words, up to 3)
+  const reviewWords = getReviewWords().slice(0,3);
+  const revArea = document.getElementById("home-review-preview");
+  if(reviewWords.length === 0){
+    revArea.innerHTML = `<div class="empty-note">No tricky words yet — they'll show up here once you miss a few.</div>`;
+  } else {
+    revArea.innerHTML = reviewWords.map(w => dictRowHtml(w.word)).join("");
+  }
+
+  renderLevelGrid();
+}
+
+function findWord(korean){ return vocabulary.find(w => w.korean === korean); }
+
+function getReviewWords(){
+  return Object.entries(state.words)
+    .filter(([k,v]) => v.incorrectCount > 0)
+    .map(([k,v]) => ({ word: findWord(k), stat: v }))
+    .filter(x => x.word)
+    .sort((a,b) => {
+      if(b.stat.incorrectCount !== a.stat.incorrectCount) return b.stat.incorrectCount - a.stat.incorrectCount;
+      return (b.stat.lastMissed||0) - (a.stat.lastMissed||0);
+    });
+}
+
+function getDifficulty(stat){
+  if(!stat || stat.totalAttempts === 0) return "gray";
+  if(stat.incorrectCount === 0) return "green";
+  if(stat.incorrectCount === 1) return "yellow";
+  return "red";
+}
+
+function dictRowHtml(word){
+  if(!word) return "";
+  const stat = getWordStat(word.korean);
+  const diff = getDifficulty(stat);
+  const diffLabel = {green:"🟢",yellow:"🟡",red:"🔴",gray:"⚪"}[diff];
+  return `<div class="dict-row" data-korean="${escapeHtml(word.korean)}">
+    <div>
+      <div class="kr">${escapeHtml(word.korean)}</div>
+      <div class="en">${escapeHtml(word.options[word.correct])}</div>
+    </div>
+    <div class="badges">
+      <span title="Difficulty">${diffLabel}</span>
+      ${stat.mastered ? '<span title="Mastered">✅</span>' : ''}
+      <button class="star-btn ${stat.favorite ? 'active':''}" data-fav-toggle="${escapeHtml(word.korean)}">${stat.favorite ? '★' : '☆'}</button>
+    </div>
+  </div>`;
+}
+
+function renderLevelGrid(){
+  const grid = document.getElementById("level-grid");
+  let html = "";
+  for(let i=1;i<=LEVELS_COUNT;i++){
+    const lvl = getLevelStat(i);
+    const start = (i-1)*10+1;
+    const end = Math.min(i*10, vocabulary.length);
+    let badge = `<span class="level-badge badge-notstarted">Not Started</span>`;
+    if(lvl.completed) badge = `<span class="level-badge badge-complete">Best: ${lvl.bestFirstRound}/10</span>`;
+    else if(lvl.timesPlayed > 0) badge = `<span class="level-badge badge-progress">In progress</span>`;
+    html += `<div class="level-card" data-level="${i}">
+      <b>LEVEL ${i}</b>
+      <span class="range">Words ${start}–${end}</span>
+      ${badge}
+    </div>`;
+  }
+  grid.innerHTML = html;
+}
+
+// =====================================================
+// QUIZ ENGINE
+// =====================================================
+function openModeModal(levelIndex){
+  document.getElementById("modal-mode-title").textContent = `Level ${levelIndex}`;
+  document.getElementById("modal-mode").classList.add("active");
+  document.getElementById("modal-mode").dataset.level = levelIndex;
+}
+function closeModeModal(){
+  document.getElementById("modal-mode").classList.remove("active");
+}
+
+function startLevel(levelIndex, mode){
+  clearSession();
+  const words = getLevelWords(levelIndex);
+  session = {
+    levelIndex,
+    mode, // 'kr-en' | 'en-kr' | 'mixed'
+    firstRoundTotal: words.length,
+    firstRoundCorrect: 0,
+    round: 0, // 0 = first round, 1+ = retry rounds
+    queue: words.map(w => w._idx), // indices remaining to ask this round
+    askedThisLevelCorrectly: [], // indices already mastered this level session
+    retryPoolNext: [], // collected wrong answers to retry next round
+    currentQuestion: null, // {wordIdx, direction, shuffledOptions, correctPos, answeredIdx}
+    wordsMissedThisLevel: {}, // idx -> retry count
+    totalWordsRetried: 0,
+    log: [] // {wordIdx, gotCorrectFirstTry}
+  };
+  getLevelStat(levelIndex).timesPlayed++;
+  saveState();
+  nextQuestion();
+  showScreen("quiz");
+}
+
+function pickDirection(){
+  if(session.mode === "kr-en") return "kr-en";
+  if(session.mode === "en-kr") return "en-kr";
+  return Math.random() < 0.5 ? "kr-en" : "en-kr";
+}
+
+function nextQuestion(){
+  if(session.queue.length === 0){
+    if(session.retryPoolNext.length === 0){
+      finishLevel();
+      return;
+    }
+    // start a new retry round
+    session.round += 1;
+    session.queue = session.retryPoolNext.slice();
+    session.retryPoolNext = [];
+  }
+  const wordIdx = session.queue.shift();
+  const word = vocabulary[wordIdx];
+  const direction = pickDirection();
+
+  let optionTexts, correctPos;
+  if(direction === "kr-en"){
+    optionTexts = word.options.slice();
+    correctPos = word.correct;
+  } else {
+    // English -> Korean: build Korean choices from same level (per spec section 16)
+    const levelWords = getLevelWords(session.levelIndex);
+    const others = levelWords.filter(w => w._idx !== wordIdx).map(w => w.korean);
+    shuffleArray(others);
+    const distractors = others.slice(0, 3);
+    // pad from full vocabulary if level doesn't have enough distinct words
+    while(distractors.length < 3){
+      const rand = vocabulary[Math.floor(Math.random()*vocabulary.length)];
+      if(rand.korean !== word.korean && !distractors.includes(rand.korean)) distractors.push(rand.korean);
+    }
+    optionTexts = [word.korean, ...distractors];
+    correctPos = 0;
+  }
+
+  const order = shuffleWithAnswer(optionTexts.length, correctPos);
+  session.currentQuestion = {
+    wordIdx, direction,
+    displayOptions: order.map(i => optionTexts[i]),
+    correctDisplayPos: order.indexOf(correctPos),
+    answeredDisplayIdx: null,
+    locked: false
+  };
+  saveSession();
+  renderQuiz();
+}
+
+function shuffleArray(arr){
+  for(let i=arr.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [arr[i],arr[j]] = [arr[j],arr[i]];
+  }
+  return arr;
+}
+function shuffleWithAnswer(n, correctIdx){
+  const order = Array.from({length:n}, (_,i)=>i);
+  shuffleArray(order);
+  return order;
+}
+
+function renderQuiz(){
+  const lvl = session.levelIndex;
+  const q = session.currentQuestion;
+  const word = vocabulary[q.wordIdx];
+  document.getElementById("quiz-level-label").textContent = `LEVEL ${lvl}`;
+
+  const totalThisRoundStart = session.round === 0 ? session.firstRoundTotal : null;
+  const doneSoFar = session.round === 0
+    ? (session.firstRoundTotal - session.queue.length - 1 + 1)
+    : null;
+  if(session.round === 0){
+    const current = session.firstRoundTotal - session.queue.length; // 1-based position
+    document.getElementById("quiz-q-count").textContent = `Question ${current} / ${session.firstRoundTotal}`;
+    document.getElementById("quiz-progress-fill").style.width = `${Math.round((current-1)/session.firstRoundTotal*100)}%`;
+    document.getElementById("quiz-mode-chip").innerHTML = `<span class="mode-chip">${modeLabel()}</span>`;
+  } else {
+    document.getElementById("quiz-q-count").textContent = `Retry Round ${session.round}`;
+    document.getElementById("quiz-progress-fill").style.width = `100%`;
+    document.getElementById("quiz-mode-chip").innerHTML = `<span class="mode-chip retry-chip">🔁 Retry Round ${session.round}</span>`;
+  }
+
+  const promptEl = document.getElementById("quiz-prompt-word");
+  if(q.direction === "kr-en"){
+    promptEl.textContent = word.korean;
+    promptEl.classList.remove("eng");
+  } else {
+    promptEl.textContent = word.options[word.correct];
+    promptEl.classList.add("eng");
+  }
+
+  const favBtn = document.getElementById("quiz-fav-btn");
+  const stat = getWordStat(word.korean);
+  favBtn.textContent = stat.favorite ? "★" : "☆";
+  favBtn.classList.toggle("active", !!stat.favorite);
+
+  const optionsArea = document.getElementById("quiz-options");
+  const letters = ["A","B","C","D"];
+  optionsArea.innerHTML = q.displayOptions.map((text, i) => `
+    <button class="option-btn" data-opt-idx="${i}">
+      <span class="opt-letter">${letters[i]}</span>
+      <span>${escapeHtml(text)}</span>
+    </button>
+  `).join("");
+
+  document.getElementById("quiz-feedback-area").innerHTML = "";
+  document.getElementById("next-btn-bar").classList.remove("visible");
+
+  if(q.answeredDisplayIdx !== null){
+    lockOptionsUI();
+    showFeedback();
+  }
+}
+
+function modeLabel(){
+  if(session.mode === "kr-en") return "🇰🇷 Korean → English";
+  if(session.mode === "en-kr") return "🇺🇸 English → Korean";
+  const cur = session.currentQuestion.direction;
+  return cur === "kr-en" ? "🔀 Mixed (🇰🇷→🇺🇸)" : "🔀 Mixed (🇺🇸→🇰🇷)";
+}
+
+function selectAnswer(displayIdx){
+  const q = session.currentQuestion;
+  if(q.locked) return;
+  q.locked = true;
+  q.answeredDisplayIdx = displayIdx;
+
+  const word = vocabulary[q.wordIdx];
+  const stat = getWordStat(word.korean);
+  const isCorrect = displayIdx === q.correctDisplayPos;
+
+  stat.totalAttempts++;
+  if(isCorrect) stat.totalCorrect++;
+
+  const isFirstAttemptThisLevelSession = !(word._idx !== undefined) || true;
+  // Track first-round outcome only during round 0
+  if(session.round === 0){
+    session.log.push({ wordIdx: q.wordIdx, correct: isCorrect });
+    if(isCorrect) session.firstRoundCorrect++;
+  }
+
+  if(isCorrect){
+    state.overall.currentStreak++;
+    if(state.overall.currentStreak > state.overall.bestStreak) state.overall.bestStreak = state.overall.currentStreak;
+    stat.incorrectCount = stat.incorrectCount; // unchanged
+  } else {
+    state.overall.currentStreak = 0;
+    stat.incorrectCount++;
+    stat.lastMissed = Date.now();
+    if(!session.retryPoolNext.includes(q.wordIdx) && !session.queue.includes(q.wordIdx)){
+      session.retryPoolNext.push(q.wordIdx);
+      session.wordsMissedThisLevel[q.wordIdx] = (session.wordsMissedThisLevel[q.wordIdx]||0) + 1;
+      session.totalWordsRetried = Object.keys(session.wordsMissedThisLevel).length;
+    }
+  }
+
+  state.overall.totalAnswered++;
+  if(session.round === 0 && isCorrect) state.overall.totalCorrectFirstAttempt++;
+
+  // daily goal count (count every answered question)
+  if(state.dailyGoal.date !== todayStr()){ state.dailyGoal.date = todayStr(); state.dailyGoal.count = 0; }
+  state.dailyGoal.count++;
+
+  if(isCorrect){
+    stat.mastered = true; // once answered correctly (at any point) it's considered known
+  }
+
+  saveState();
+  saveSession();
+  lockOptionsUI();
+  showFeedback();
+}
+
+function lockOptionsUI(){
+  const q = session.currentQuestion;
+  const buttons = document.querySelectorAll("#quiz-options .option-btn");
+  buttons.forEach((btn, i) => {
+    btn.disabled = true;
+    if(i === q.correctDisplayPos) btn.classList.add("correct");
+    else if(i === q.answeredDisplayIdx) btn.classList.add("incorrect");
+    else btn.classList.add("dim");
+  });
+  document.getElementById("next-btn-bar").classList.add("visible");
+}
+
+function showFeedback(){
+  const q = session.currentQuestion;
+  const word = vocabulary[q.wordIdx];
+  const isCorrect = q.answeredDisplayIdx === q.correctDisplayPos;
+  const yourAnswerText = q.displayOptions[q.answeredDisplayIdx];
+  const correctText = q.direction === "kr-en" ? word.options[word.correct] : word.korean;
+
+  const html = `
+    <div class="feedback-card ${isCorrect?'correct':'incorrect'}">
+      <div class="feedback-head">${isCorrect?'✅ Correct!':'❌ Incorrect'}</div>
+      <div class="feedback-row"><b>${escapeHtml(word.korean)}</b> = ${escapeHtml(word.options[word.correct])}</div>
+      <div class="feedback-row">Your answer: <b>${escapeHtml(yourAnswerText)}</b></div>
+      ${!isCorrect ? `<div class="feedback-row">Correct answer: <b>${escapeHtml(correctText)}</b></div>` : ""}
+    </div>`;
+  document.getElementById("quiz-feedback-area").innerHTML = html;
+}
+
+function finishLevel(){
+  const lvl = getLevelStat(session.levelIndex);
+  lvl.bestFirstRound = Math.max(lvl.bestFirstRound, session.firstRoundCorrect);
+  lvl.bestMastery = session.firstRoundTotal; // always 10/10 once complete since all words eventually mastered
+  lvl.completed = true;
+  saveState();
+
+  document.getElementById("result-emoji").textContent = session.levelIndex >= LEVELS_COUNT ? "🏆" : "🎉";
+  document.getElementById("result-title").textContent = session.levelIndex >= LEVELS_COUNT
+    ? "CONGRATULATIONS! All 50 levels complete!"
+    : `LEVEL ${session.levelIndex} COMPLETE!`;
+  document.getElementById("result-first-round").textContent = `${session.firstRoundCorrect}/${session.firstRoundTotal}`;
+  document.getElementById("result-mastery").textContent = `${session.firstRoundTotal}/${session.firstRoundTotal}`;
+  document.getElementById("result-retried").textContent = session.totalWordsRetried;
+
+  const words = getLevelWords(session.levelIndex);
+  document.getElementById("result-learned-list").innerHTML = words.map(w => `
+    <div class="learned-row"><span class="k">${escapeHtml(w.korean)}</span><span>${escapeHtml(w.options[w.correct])}</span></div>
+  `).join("");
+
+  document.getElementById("result-next-btn").style.display = session.levelIndex >= LEVELS_COUNT ? "none" : "block";
+
+  clearSession();
+  showScreen("result");
+}
+
+// =====================================================
+// DICTIONARY / SEARCH / FAVORITES / REVIEW
+// =====================================================
+let currentDictFilter = "all";
+let currentDictSearch = "";
+
+function renderDictionary(){
+  let list = vocabulary.slice();
+  const term = currentDictSearch.trim().toLowerCase();
+  if(term){
+    list = list.filter(w => w.korean.includes(term) || w.options[w.correct].toLowerCase().includes(term));
+  }
+  if(currentDictFilter === "mastered"){
+    list = list.filter(w => getWordStat(w.korean).mastered);
+  } else if(currentDictFilter === "notmastered"){
+    list = list.filter(w => !getWordStat(w.korean).mastered);
+  } else if(currentDictFilter === "favorites"){
+    list = list.filter(w => getWordStat(w.korean).favorite);
+  } else if(currentDictFilter === "difficult"){
+    list = list.filter(w => getDifficulty(getWordStat(w.korean)) === "red");
+  }
+  const area = document.getElementById("dict-list");
+  if(list.length === 0){
+    area.innerHTML = `<div class="empty-note">No words match this filter.</div>`;
+    return;
+  }
+  area.innerHTML = list.map(dictRowHtml).join("");
+}
+
+function toggleFavorite(korean){
+  const stat = getWordStat(korean);
+  stat.favorite = !stat.favorite;
+  saveState();
+  renderHome();
+  renderDictionary();
+  if(session && session.currentQuestion && vocabulary[session.currentQuestion.wordIdx].korean === korean){
+    const favBtn = document.getElementById("quiz-fav-btn");
+    favBtn.textContent = stat.favorite ? "★" : "☆";
+    favBtn.classList.toggle("active", !!stat.favorite);
+  }
+}
+
+// =====================================================
+// SETTINGS / THEME / DAILY GOAL / RESET
+// =====================================================
+function applyTheme(theme){
+  document.documentElement.setAttribute("data-theme", theme);
+  document.getElementById("btn-theme-toggle").textContent = theme === "dark" ? "☀️" : "🌙";
+  document.querySelectorAll("[data-theme-opt]").forEach(el => {
+    el.classList.toggle("active", el.dataset.themeOpt === theme);
+  });
+}
+function setTheme(theme){
+  state.theme = theme;
+  saveState();
+  applyTheme(theme);
+}
+function setDailyGoal(target){
+  state.dailyGoal.target = target;
+  saveState();
+  renderHome();
+}
+function performReset(){
+  localStorage.removeItem(STORAGE_KEY);
+  localStorage.removeItem(SESSION_KEY);
+  state = defaultState();
+  session = null;
+  saveState();
+  applyTheme(state.theme);
+  renderHome();
+  renderDictionary();
+  showScreen("home");
+}
+
+// =====================================================
+// KEYBOARD SHORTCUTS
+// =====================================================
+document.addEventListener("keydown", (e) => {
+  const activeScreen = document.querySelector(".screen.active").id;
+  if(activeScreen === "screen-quiz" && session && session.currentQuestion){
+    const q = session.currentQuestion;
+    if(["1","2","3","4"].includes(e.key)){
+      const idx = parseInt(e.key,10) - 1;
+      if(!q.locked && idx < q.displayOptions.length){
+        selectAnswer(idx);
+      }
+      return;
+    }
+    if(e.key === "Enter" && q.locked){
+      nextQuestion();
+      return;
+    }
+  }
+  if(e.key.toLowerCase() === "h"){
+    showScreen("home");
+  }
+});
+
+// =====================================================
+// NAVIGATION / SCREEN MANAGEMENT
+// =====================================================
+function showScreen(name){
+  document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+  document.getElementById("screen-" + name).classList.add("active");
+  document.querySelectorAll(".nav-tab").forEach(t => t.classList.remove("active"));
+  const tab = document.querySelector(`.nav-tab[data-nav="${name}"]`);
+  if(tab) tab.classList.add("active");
+  if(name !== "quiz") document.getElementById("next-btn-bar").classList.remove("visible");
+  if(name === "home") renderHome();
+  if(name === "dictionary") renderDictionary();
+  if(name === "settings") renderValidationWarnings();
+}
+
+// =====================================================
+// EVENT WIRING
+// =====================================================
+document.querySelectorAll(".nav-tab").forEach(tab => {
+  tab.addEventListener("click", () => showScreen(tab.dataset.nav));
+});
+
+document.getElementById("btn-theme-toggle").addEventListener("click", () => {
+  setTheme(state.theme === "dark" ? "light" : "dark");
+});
+document.getElementById("btn-settings-shortcut").addEventListener("click", () => showScreen("settings"));
+
+document.getElementById("level-grid").addEventListener("click", (e) => {
+  const card = e.target.closest(".level-card");
+  if(!card) return;
+  openModeModal(parseInt(card.dataset.level,10));
+});
+
+document.querySelectorAll(".mode-option").forEach(opt => {
+  opt.addEventListener("click", () => {
+    const levelIndex = parseInt(document.getElementById("modal-mode").dataset.level, 10);
+    const mode = opt.dataset.mode;
+    closeModeModal();
+    startLevel(levelIndex, mode);
+  });
+});
+document.getElementById("modal-mode-cancel").addEventListener("click", closeModeModal);
+
+document.getElementById("quiz-options").addEventListener("click", (e) => {
+  const btn = e.target.closest(".option-btn");
+  if(!btn) return;
+  selectAnswer(parseInt(btn.dataset.optIdx,10));
+});
+document.getElementById("quiz-next-btn").addEventListener("click", nextQuestion);
+document.getElementById("quiz-fav-btn").addEventListener("click", () => {
+  if(session && session.currentQuestion){
+    toggleFavorite(vocabulary[session.currentQuestion.wordIdx].korean);
+  }
+});
+
+document.getElementById("result-replay-btn").addEventListener("click", () => {
+  openModeModal(session ? session.levelIndex : lastResultLevel);
+});
+document.getElementById("result-next-btn").addEventListener("click", () => {
+  openModeModal(lastResultLevel + 1);
+});
+document.getElementById("result-home-btn").addEventListener("click", () => showScreen("home"));
+
+let lastResultLevel = 1;
+const origFinishLevel = finishLevel;
+finishLevel = function(){
+  lastResultLevel = session.levelIndex;
+  origFinishLevel();
+};
+
+document.getElementById("dict-search").addEventListener("input", (e) => {
+  currentDictSearch = e.target.value;
+  renderDictionary();
+});
+document.getElementById("dict-filters").addEventListener("click", (e) => {
+  const chip = e.target.closest(".filter-chip");
+  if(!chip) return;
+  document.querySelectorAll(".filter-chip").forEach(c => c.classList.remove("active"));
+  chip.classList.add("active");
+  currentDictFilter = chip.dataset.filter;
+  renderDictionary();
+});
+
+document.addEventListener("click", (e) => {
+  const starBtn = e.target.closest("[data-fav-toggle]");
+  if(starBtn){
+    toggleFavorite(starBtn.dataset.favToggle);
+  }
+});
+
+document.getElementById("daily-goal-select").addEventListener("change", (e) => {
+  setDailyGoal(parseInt(e.target.value,10));
+});
+document.getElementById("settings-daily-goal").addEventListener("change", (e) => {
+  setDailyGoal(parseInt(e.target.value,10));
+});
+
+document.querySelectorAll("[data-theme-opt]").forEach(el => {
+  el.addEventListener("click", () => setTheme(el.dataset.themeOpt));
+});
+
+document.getElementById("btn-open-reset").addEventListener("click", () => {
+  document.getElementById("modal-reset").classList.add("active");
+});
+document.getElementById("modal-reset-cancel").addEventListener("click", () => {
+  document.getElementById("modal-reset").classList.remove("active");
+});
+document.getElementById("modal-reset-confirm").addEventListener("click", () => {
+  document.getElementById("modal-reset").classList.remove("active");
+  performReset();
+});
+
+document.querySelectorAll(".modal-overlay").forEach(ov => {
+  ov.addEventListener("click", (e) => { if(e.target === ov) ov.classList.remove("active"); });
+});
+
+// =====================================================
+// INIT
+// =====================================================
+function init(){
+  state = loadState();
+  document.getElementById("settings-daily-goal").value = String(state.dailyGoal.target);
+  applyTheme(state.theme);
+
+  const existingSession = loadSession();
+  if(existingSession){
+    session = existingSession;
+    if(session.currentQuestion){
+      showScreen("quiz");
+      renderQuiz();
+    } else {
+      clearSession();
+      showScreen("home");
+    }
+  } else {
+    showScreen("home");
+  }
+  renderValidationWarnings();
+}
+init();
+</script>
+</body>
+</html>
